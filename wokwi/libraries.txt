@@ -1,0 +1,6 @@
+# Library untuk simulasi PhantomCassette (format Wokwi: satu library per baris, "@" = versi)
+# HX711 oleh Bogdan Necula (bogde); versi dikunci sesuai API yang dipakai sketch.ino
+HX711 Arduino Library@0.7.5
+
+# Tidak perlu library lain: WiFi, Wire, Preferences dan esp-mqtt (mqtt_client.h)
+# sudah bawaan core Arduino-ESP32. MPU6050 dan BH1750 diakses langsung lewat register I2C.

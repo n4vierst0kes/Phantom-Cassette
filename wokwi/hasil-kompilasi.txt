@@ -1,0 +1,28 @@
+Hasil kompilasi sketch.ino dengan toolchain resmi Espressif (2026-11-30)
+Board: ESP32 Dev Module (esp32:esp32:esp32), opsi menu bawaan, partisi default (app 1.310.720 B).
+Warning sketch diukur dengan -Wall -Wextra. Library: WiFi, Network (core 3.x/4.x), Wire, Preferences bawaan core + HX711 0.7.5.
+Core, library esp32-libs dan toolchain diunduh dari package index Arduino-ESP32; checksum SHA-256 cocok.
+
+== Arduino-ESP32 2.0.17 (ESP-IDF 4.4.7), toolchain xtensa-esp32-elf GCC 8.4.0 esp-2021r2-patch5
+  simulasi (SIMULASI_WOKWI 1)                      kompilasi OK, warning 0, link OK | program 915.337 dari 1.310.720 byte (70%), RAM global 46.412 dari 327.680 byte (14%)
+  alat fisik (SIMULASI_WOKWI 0)                    kompilasi OK, warning 0, link OK | program 919.257 dari 1.310.720 byte (70%), RAM global 46.500 dari 327.680 byte (14%)
+  alat fisik + secrets.h uji                       kompilasi OK, warning 0, link OK | program 919.241 dari 1.310.720 byte (70%), RAM global 46.500 dari 327.680 byte (14%)
+  simulasi + emulasi prototipe otomatis Arduino    kompilasi OK, warning 0, link OK | program 915.337 dari 1.310.720 byte (70%), RAM global 46.412 dari 327.680 byte (14%)
+  alat fisik + emulasi prototipe otomatis Arduino  kompilasi OK, warning 0, link OK | program 919.257 dari 1.310.720 byte (70%), RAM global 46.500 dari 327.680 byte (14%)
+
+== Arduino-ESP32 3.3.13 (ESP-IDF 5.5.6), toolchain xtensa-esp-elf GCC 14.4.0_20261030
+  simulasi (SIMULASI_WOKWI 1)                      kompilasi OK, warning 0, link OK | program 1.078.881 dari 1.310.720 byte (82%), RAM global 49.928 dari 327.680 byte (15%)
+  alat fisik (SIMULASI_WOKWI 0)                    kompilasi OK, warning 0, link OK | program 1.085.521 dari 1.310.720 byte (83%), RAM global 50.000 dari 327.680 byte (15%)
+  alat fisik + secrets.h uji                       kompilasi OK, warning 0, link OK | program 1.085.521 dari 1.310.720 byte (83%), RAM global 50.000 dari 327.680 byte (15%)
+  simulasi + emulasi prototipe otomatis Arduino    kompilasi OK, warning 0, link OK | program 1.078.881 dari 1.310.720 byte (82%), RAM global 49.928 dari 327.680 byte (15%)
+  alat fisik + emulasi prototipe otomatis Arduino  kompilasi OK, warning 0, link OK | program 1.085.521 dari 1.310.720 byte (83%), RAM global 50.000 dari 327.680 byte (15%)
+
+== Arduino-ESP32 4.0.0 (ESP-IDF 6.1.1), toolchain xtensa-esp-elf GCC 15.2.0_20251204
+  simulasi (SIMULASI_WOKWI 1)                      kompilasi OK, warning 1, link OK | program 1.132.897 dari 1.310.720 byte (86%), RAM global 52.248 dari 327.680 byte (16%)
+  alat fisik (SIMULASI_WOKWI 0)                    kompilasi OK, warning 1, link OK | program 1.142.240 dari 1.310.720 byte (87%), RAM global 52.476 dari 327.680 byte (16%)
+  alat fisik + secrets.h uji                       kompilasi OK, warning 1, link OK | program 1.142.240 dari 1.310.720 byte (87%), RAM global 52.476 dari 327.680 byte (16%)
+  simulasi + emulasi prototipe otomatis Arduino    kompilasi OK, warning 1, link OK | program 1.132.897 dari 1.310.720 byte (86%), RAM global 52.248 dari 327.680 byte (16%)
+  alat fisik + emulasi prototipe otomatis Arduino  kompilasi OK, warning 1, link OK | program 1.142.240 dari 1.310.720 byte (87%), RAM global 52.476 dari 327.680 byte (16%)
+
+Satu-satunya warning sketch (core 4.0.0): esp_sleep_get_wakeup_cause() ditandai deprecated di ESP-IDF 6.1;
+fungsi masih tersedia dan masih dipakai contoh DeepSleep bawaan core 4.0.0.

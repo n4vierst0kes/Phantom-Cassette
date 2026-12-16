@@ -1,0 +1,377 @@
+{
+  "version": 1,
+  "author": "PhantomCassette (simulasi desain final v1)",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "U1",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-mpu6050",
+      "id": "U3",
+      "top": -75,
+      "left": 156.22,
+      "attrs": {},
+      "rotate": 270
+    },
+    {
+      "type": "wokwi-hx711",
+      "id": "U4",
+      "top": 97.73,
+      "left": 163,
+      "attrs": {
+        "type": "5kg"
+      }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "LDR1",
+      "top": -80.5,
+      "left": -212,
+      "attrs": {
+        "lux": "2"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "POT1",
+      "top": 2,
+      "left": -110,
+      "attrs": {
+        "value": "640"
+      }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "S1",
+      "top": 58,
+      "left": -170,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "S2",
+      "top": 58,
+      "left": -240,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "R1",
+      "top": 70.55,
+      "left": -154.65,
+      "attrs": {
+        "value": "100000"
+      },
+      "rotate": 270
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "R2",
+      "top": 80.15,
+      "left": -224.65,
+      "attrs": {
+        "value": "100000"
+      },
+      "rotate": 270
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "R5",
+      "top": 199.35,
+      "left": -98.8,
+      "attrs": {
+        "value": "330"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "D1",
+      "top": 163,
+      "left": -145,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "TXT1",
+      "top": -130,
+      "left": -260,
+      "attrs": {
+        "text": "PhantomCassette - simulasi Wokwi desain final v1 (U1 = ESP32-DevKitC)"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "TXT2",
+      "top": 262,
+      "left": -260,
+      "attrs": {
+        "text": "PENGGANTI KHUSUS SIMULASI (tidak dibeli untuk alat fisik):\nLDR1 = pengganti BH1750 (U2), keluaran AO -> GPIO34\nPOT1 = pengganti pembagi baterai R3/R4: VBAT/2 -> GPIO33\nS1 = reed tutup (GPIO25, switch kanan), S2 = tamper (GPIO26, switch kiri)\n     tuas kiri = tertutup/tertekan (LOW), kanan = terbuka (HIGH)\nU4 = HX711 + load cell 5 kg Wokwi (desain memakai 1 kg)\nKapasitor C101-C107 tidak disimulasikan (tidak ada part-nya)"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "U1:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "U1:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "U3:GND",
+      "U1:GND.2",
+      "black",
+      [
+        "h-55",
+        "v94.59"
+      ]
+    ],
+    [
+      "U3:SCL",
+      "U1:22",
+      "gold",
+      [
+        "h-45",
+        "v104.18"
+      ]
+    ],
+    [
+      "U3:SDA",
+      "U1:21",
+      "blue",
+      [
+        "h-35",
+        "v123.36"
+      ]
+    ],
+    [
+      "U3:AD0",
+      "U1:GND.3",
+      "black",
+      [
+        "h-25",
+        "v104.26"
+      ]
+    ],
+    [
+      "U3:INT",
+      "U1:27",
+      "magenta",
+      [
+        "h-6",
+        "v20.28",
+        "h226",
+        "v238",
+        "h-395",
+        "v-125.26"
+      ]
+    ],
+    [
+      "U4:SCK",
+      "U1:4",
+      "orange",
+      []
+    ],
+    [
+      "U4:DT",
+      "U1:19",
+      "green",
+      [
+        "h-50",
+        "v-38.07"
+      ]
+    ],
+    [
+      "U4:GND",
+      "U1:GND.3",
+      "black",
+      [
+        "h-40",
+        "v-37.87"
+      ]
+    ],
+    [
+      "U4:VCC",
+      "U3:VCC",
+      "red",
+      [
+        "h-14",
+        "v72.27",
+        "h219",
+        "v-320",
+        "h-225",
+        "v19.6"
+      ]
+    ],
+    [
+      "U1:3V3",
+      "U3:VCC",
+      "red",
+      [
+        "h-18.61",
+        "v-123.79",
+        "h164",
+        "v19.6"
+      ]
+    ],
+    [
+      "U1:3V3",
+      "LDR1:VCC",
+      "red",
+      [
+        "h-18.61",
+        "v-93.29"
+      ]
+    ],
+    [
+      "U1:3V3",
+      "R2:2",
+      "red",
+      [
+        "h-18.61",
+        "v-123.79",
+        "h-246",
+        "v125",
+        "h65"
+      ]
+    ],
+    [
+      "R2:2",
+      "R1:2",
+      "red",
+      [
+        "v-26.35",
+        "h70"
+      ]
+    ],
+    [
+      "POT1:VCC",
+      "U1:3V3",
+      "red",
+      [
+        "v16.5",
+        "h47",
+        "v-58.21"
+      ]
+    ],
+    [
+      "U1:34",
+      "LDR1:AO",
+      "purple",
+      [
+        "h-30.61",
+        "v-102.17"
+      ]
+    ],
+    [
+      "LDR1:GND",
+      "U1:GND.2",
+      "black",
+      [
+        "h155",
+        "v83.29"
+      ]
+    ],
+    [
+      "U1:33",
+      "POT1:SIG",
+      "cyan",
+      [
+        "h-75.61"
+      ]
+    ],
+    [
+      "POT1:GND",
+      "U1:GND.1",
+      "black",
+      [
+        "v83.03"
+      ]
+    ],
+    [
+      "U1:25",
+      "R1:1",
+      "green",
+      []
+    ],
+    [
+      "R1:1",
+      "S1:2",
+      "green",
+      [
+        "h-29"
+      ]
+    ],
+    [
+      "S1:1",
+      "U1:GND.1",
+      "black",
+      [
+        "v61.53"
+      ]
+    ],
+    [
+      "U1:26",
+      "R2:1",
+      "violet",
+      []
+    ],
+    [
+      "R2:1",
+      "S2:2",
+      "violet",
+      [
+        "h-29"
+      ]
+    ],
+    [
+      "U1:GND.1",
+      "S2:1",
+      "black",
+      [
+        "h-238.11"
+      ]
+    ],
+    [
+      "U1:13",
+      "R5:2",
+      "orange",
+      [
+        "h-24.61",
+        "v41.88"
+      ]
+    ],
+    [
+      "R5:1",
+      "D1:A",
+      "orange",
+      []
+    ],
+    [
+      "D1:C",
+      "S1:1",
+      "black",
+      [
+        "v25",
+        "h-33.5"
+      ]
+    ]
+  ],
+  "dependencies": {},
+  "serialMonitor": {
+    "display": "always",
+    "newline": "lf"
+  }
+}

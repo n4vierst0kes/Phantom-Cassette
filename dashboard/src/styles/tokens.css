@@ -1,0 +1,177 @@
+/*
+ * Token desain PhantomCassette Console.
+ * Semua warna dipakai lewat peran (role), bukan hex langsung, sehingga tema terang
+ * dan gelap cukup diganti di satu tempat. Warna grafik mengikuti palet tervalidasi
+ * (cek CVD & kontras dijalankan untuk permukaan #ffffff dan #16171b).
+ */
+:root {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --fs-2xs: 11px;
+  --fs-xs: 11.5px;
+  --fs-sm: 12.5px;
+  --fs-base: 13.5px;
+  --fs-md: 14.5px;
+  --fs-lg: 16px;
+  --fs-xl: 19px;
+  --fs-2xl: 24px;
+  --fs-3xl: 30px;
+  --fs-hero: 52px;
+
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r: 8px;
+  --r-lg: 12px;
+  --r-xl: 14px;
+  --r-pill: 999px;
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-fast: 120ms;
+  --t: 180ms;
+  --t-slow: 280ms;
+
+  --sidebar-w: 244px;
+  --sidebar-w-collapsed: 60px;
+  --topbar-h: 56px;
+  --shell-gap: 8px;
+
+  --control-h: 34px;
+  --control-h-sm: 28px;
+  --row-h: 44px;
+  --pad-card: 18px;
+
+  /* Status (tetap, tidak ikut tema) — selalu dipasangkan dengan ikon + label */
+  --good: #0aac23;
+  --warning: #fbb315;
+  --serious: #f18a59;
+  --critical: #dc3c3d;
+}
+
+[data-density='compact'] {
+  --control-h: 30px;
+  --control-h-sm: 26px;
+  --row-h: 36px;
+  --pad-card: 14px;
+}
+
+/* ---------------------------- Tema terang ---------------------------- */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --shell: #f1f2f4;
+  --bg: #fbfbfc;
+  --surface: #ffffff;
+  --surface-2: #f7f8f9;
+  --surface-3: #eff1f3;
+  --surface-hover: rgba(20, 24, 33, 0.045);
+  --surface-active: rgba(20, 24, 33, 0.075);
+  --border: #e6e8eb;
+  --border-strong: #d5d8de;
+  --hairline: rgba(20, 24, 33, 0.07);
+
+  --text: #15171c;
+  --text-2: #5b616d;
+  --text-3: #737a86;
+  --text-on-accent: #ffffff;
+
+  --accent: #2370cd;
+  --accent-hover: #1b64be;
+  --accent-text: #1d63b8;
+  --accent-soft: rgba(35, 112, 205, 0.09);
+  --accent-soft-2: rgba(35, 112, 205, 0.16);
+  --focus-ring: 0 0 0 3px rgba(35, 112, 205, 0.28);
+
+  --good-ink: #127a2a;
+  --good-soft: #e9f6ec;
+  --warning-ink: #8a5300;
+  --warning-soft: #fdf3dc;
+  --serious-ink: #a4461c;
+  --serious-soft: #fdeee6;
+  --critical-ink: #b42323;
+  --critical-soft: #fbeaea;
+  --neutral-soft: #eff1f3;
+  --sleep-ink: #4b5bb0;
+  --sleep-soft: #eef0fb;
+  --sleep: #6d7fd9;
+
+  --overlay: rgba(12, 14, 19, 0.34);
+  --shadow-xs: 0 1px 2px rgba(16, 19, 26, 0.05);
+  --shadow-sm: 0 1px 2px rgba(16, 19, 26, 0.04), 0 1px 3px rgba(16, 19, 26, 0.05);
+  --shadow-pop: 0 0 0 1px rgba(16, 19, 26, 0.06), 0 4px 10px -2px rgba(16, 19, 26, 0.08), 0 14px 32px -8px rgba(16, 19, 26, 0.16);
+  --shadow-modal: 0 0 0 1px rgba(16, 19, 26, 0.06), 0 30px 70px -18px rgba(16, 19, 26, 0.32);
+
+  /* Grafik */
+  --chart-grid: #eceef1;
+  --chart-axis: #cdd1d7;
+  --chart-muted: #b9bec7;
+  --chart-band: rgba(10, 172, 35, 0.07);
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --seq-100: #cce3fd;
+  --seq-250: #84b9f3;
+  --seq-400: #338ced;
+  --seq-550: #1b64be;
+  --seq-700: #0e3d7e;
+}
+
+/* ----------------------------- Tema gelap ----------------------------- */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --shell: #0a0b0d;
+  --bg: #0f1013;
+  --surface: #16171b;
+  --surface-2: #1a1b20;
+  --surface-3: #202228;
+  --surface-hover: rgba(255, 255, 255, 0.045);
+  --surface-active: rgba(255, 255, 255, 0.08);
+  --border: #24262c;
+  --border-strong: #31343b;
+  --hairline: rgba(255, 255, 255, 0.07);
+
+  --text: #ececef;
+  --text-2: #a2a6b0;
+  --text-3: #7d828e;
+  --text-on-accent: #ffffff;
+
+  --accent: #2370cd;
+  --accent-hover: #2b7bdc;
+  --accent-text: #6aabf1;
+  --accent-soft: rgba(51, 140, 237, 0.12);
+  --accent-soft-2: rgba(51, 140, 237, 0.2);
+  --focus-ring: 0 0 0 3px rgba(51, 140, 237, 0.4);
+
+  --good-ink: #53c556;
+  --good-soft: rgba(10, 172, 35, 0.14);
+  --warning-ink: #f5b83d;
+  --warning-soft: rgba(251, 179, 21, 0.13);
+  --serious-ink: #f39a6e;
+  --serious-soft: rgba(241, 138, 89, 0.14);
+  --critical-ink: #ff7a76;
+  --critical-soft: rgba(220, 60, 61, 0.16);
+  --neutral-soft: #202228;
+  --sleep-ink: #a3b0f5;
+  --sleep-soft: rgba(109, 127, 217, 0.16);
+  --sleep: #7d8de0;
+
+  --overlay: rgba(0, 0, 0, 0.55);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-pop: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 10px 30px -6px rgba(0, 0, 0, 0.6);
+  --shadow-modal: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 30px 80px -12px rgba(0, 0, 0, 0.75);
+
+  --chart-grid: #23252b;
+  --chart-axis: #3a3d45;
+  --chart-muted: #4b4f58;
+  --chart-band: rgba(10, 172, 35, 0.1);
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --seq-100: #15315a;
+  --seq-250: #1757ac;
+  --seq-400: #257de0;
+  --seq-550: #6aabf1;
+  --seq-700: #b6d5f8;
+}

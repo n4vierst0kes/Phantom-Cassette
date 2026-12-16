@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1600px; height: 900px; font-family: 'Inter', sans-serif; background: #fff; color: #1B2230; overflow: hidden; }
+  .chrome { height: 44px; background: #DCE2EA; display: flex; align-items: center; padding: 0 16px; gap: 8px; border-bottom: 1px solid #C9D1DC; }
+  .dot { width: 13px; height: 13px; border-radius: 50%; }
+  .url { margin-left: 18px; flex: 1; max-width: 560px; height: 28px; background: #fff; border-radius: 14px; display: flex; align-items: center; padding: 0 14px; font-size: 14px; color: #44505F; }
+  .appbar { height: 58px; background: #13233F; color: #fff; display: flex; align-items: center; padding: 0 22px; gap: 14px; }
+  .burger { width: 22px; height: 16px; display: flex; flex-direction: column; justify-content: space-between; }
+  .burger i { display: block; height: 2.5px; background: #fff; border-radius: 2px; }
+  .apptitle { font-size: 20px; font-weight: 700; letter-spacing: .2px; }
+  .apptitle span { font-weight: 400; opacity: .75; }
+  .sp { flex: 1; }
+  .pill { height: 30px; border-radius: 15px; padding: 0 13px; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+  .pill.dark { background: rgba(255,255,255,.12); }
+  .gdot { width: 10px; height: 10px; border-radius: 50%; background: #3CCB7F; }
+  .content { position: relative; height: 798px; background: #EEF2F6; padding: 16px 20px; display: grid; grid-template-columns: 330px 1fr 390px; grid-template-rows: 54px 372px 1fr; gap: 14px; }
+  .alert { grid-column: 1 / 4; background: #CF3F3A; color: #fff; border-radius: 10px; display: flex; align-items: center; padding: 0 18px; gap: 14px; font-size: 16px; }
+  .alert b { font-weight: 800; }
+  .alert .ack { margin-left: auto; background: #fff; color: #CF3F3A; font-weight: 800; border-radius: 8px; padding: 8px 16px; font-size: 14px; }
+  .card { background: #fff; border-radius: 12px; box-shadow: 0 1px 3px rgba(19,35,63,.12); padding: 16px 18px; position: relative; }
+  .card h3 { font-size: 15px; font-weight: 700; color: #13233F; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .card h3 small { font-weight: 500; color: #5E6B7E; font-size: 12.5px; }
+  .lbl { font-size: 12.5px; color: #5E6B7E; font-weight: 600; margin: 4px 0 7px; text-transform: uppercase; letter-spacing: .6px; }
+  .zones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  .zbtn { height: 40px; border: 1.5px solid #B9C3D0; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: #13233F; }
+  .zbtn.on { background: #13233F; color: #fff; border-color: #13233F; }
+  .toggle { display: flex; align-items: center; justify-content: space-between; background: #FFF3E6; border: 1.5px solid #F28C28; border-radius: 8px; padding: 9px 12px; font-size: 14px; font-weight: 700; margin-bottom: 12px; }
+  .sw { width: 44px; height: 24px; border-radius: 12px; background: #F28C28; position: relative; }
+  .sw::after { content: ''; position: absolute; right: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; }
+  .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn { height: 38px; border-radius: 8px; border: 1.5px solid #15807B; color: #15807B; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+  .btn.dis { border-color: #C9D1DC; color: #9AA5B4; }
+  .note { margin-top: 12px; font-size: 13px; color: #44505F; line-height: 1.45; }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .tile { border: 1px solid #E1E6ED; border-radius: 10px; padding: 12px 14px; height: 140px; display: flex; flex-direction: column; }
+  .tile .t { font-size: 13px; color: #5E6B7E; font-weight: 600; }
+  .tile .v { font-size: 34px; font-weight: 800; color: #13233F; margin-top: 8px; letter-spacing: -.5px; }
+  .tile .v small { font-size: 17px; font-weight: 600; color: #5E6B7E; margin-left: 3px; }
+  .tile .s { margin-top: auto; font-size: 12.5px; color: #5E6B7E; }
+  .tag { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 15px; font-weight: 800; font-size: 15px; margin-top: 12px; width: fit-content; }
+  .tag.red { background: #FBE3E2; color: #B3302C; }
+  .tag.green { background: #E2F3E8; color: #1F7A43; }
+  .tag.grey { background: #EEF2F6; color: #44505F; }
+  .neg { color: #B3302C; font-weight: 700; }
+  .gauge { display: flex; flex-direction: column; align-items: center; margin-top: 2px; }
+  .chips { display: flex; gap: 8px; justify-content: center; margin-top: 4px; }
+  .chip { height: 30px; padding: 0 11px; border-radius: 15px; background: #13233F; color: #fff; font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 6px; }
+  .chip i { font-style: normal; color: #FFC58A; }
+  .sum { text-align: center; font-size: 13px; color: #5E6B7E; margin-top: 8px; }
+  .legend { display: flex; gap: 6px; margin-top: 14px; }
+  .legend div { flex: 1; border-radius: 6px; padding: 6px 8px; font-size: 12px; font-weight: 700; text-align: center; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; color: #5E6B7E; font-size: 12.5px; text-transform: uppercase; letter-spacing: .5px; font-weight: 700; padding: 8px 10px; border-bottom: 1.5px solid #E1E6ED; }
+  td { padding: 9px 10px; border-bottom: 1px solid #EEF2F6; }
+  .code { display: inline-flex; min-width: 38px; justify-content: center; padding: 3px 8px; border-radius: 12px; background: #13233F; color: #fff; font-weight: 800; font-size: 13px; }
+  .code.none { background: #E1E6ED; color: #44505F; }
+  .w { font-weight: 800; color: #B3302C; }
+  .num { position: absolute; width: 30px; height: 30px; border-radius: 50%; background: #F28C28; color: #1B2230; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 3px #fff; z-index: 5; }
+</style></head>
+<body>
+  <div class="chrome">
+    <div class="dot" style="background:#E5625B"></div><div class="dot" style="background:#E8B33C"></div><div class="dot" style="background:#5BBE5F"></div>
+    <div class="url">http://localhost:1880/dashboard</div>
+  </div>
+  <div class="appbar" style="position:relative">
+    <div class="burger"><i></i><i></i><i></i></div>
+    <div class="apptitle">PhantomCassette <span>· Pemantauan Probe</span></div>
+    <div class="sp"></div>
+    <div class="num" style="position:static; box-shadow:none;">1</div>
+    <div class="pill dark">probe01</div>
+    <div class="pill dark"><span class="gdot"></span>ONLINE</div>
+    <div class="pill dark">RSSI −55 dBm</div>
+    <div class="pill dark">Uptime 00:12:41</div>
+  </div>
+  <div class="content">
+    <div class="alert">
+      <b>ALERT · Skor trip 100 (TINGGI)</b>
+      <span>C1 tutup dibuka di TRANSIT · C2 berat berubah · C4 gerak saat jendela beku</span>
+      <span class="ack">ACKNOWLEDGE</span>
+    </div>
+
+    <div class="card">
+      <div class="num" style="right:-10px; top:-10px;">2</div>
+      <h3>Zona &amp; trip</h3>
+      <div class="lbl">Zona aktif</div>
+      <div class="zones">
+        <div class="zbtn">VAULT</div><div class="zbtn">PREPARASI</div>
+        <div class="zbtn on">TRANSIT</div><div class="zbtn">ATM</div>
+      </div>
+      <div class="toggle"><span>Jendela beku: ON</span><div class="sw"></div></div>
+      <div class="btns">
+        <div class="btn dis">Mulai trip</div><div class="btn dis">Seal</div>
+        <div class="btn dis">Tare</div><div class="btn">Tutup trip</div>
+      </div>
+      <div class="note">Seal aktif · baseline 1.000 g<br>Mode probe: LIVE (telemetri tiap 2 detik)</div>
+    </div>
+
+    <div class="card">
+      <div class="num" style="right:-10px; top:-10px;">3</div>
+      <h3>Sensor <small>live dari pc/probe01/telemetry</small></h3>
+      <div class="tiles">
+        <div class="tile"><div class="t">Cahaya (BH1750)</div><div class="v">200<small>lx</small></div><div class="s">tutup terbuka bila &gt; 20 lx</div></div>
+        <div class="tile"><div class="t">Berat isi (HX711)</div><div class="v">800<small>g</small></div><div class="s"><span class="neg">−200 g</span> dari baseline seal</div></div>
+        <div class="tile"><div class="t">Akselerasi |a| (MPU6050)</div><div class="v">1,02<small>g</small></div><div class="s">bergerak saat jendela beku</div></div>
+        <div class="tile"><div class="t">Tutup (reed + cahaya)</div><span class="tag red">TERBUKA</span><div class="s">src: reed</div></div>
+        <div class="tile"><div class="t">Kompartemen (tamper)</div><span class="tag green">AMAN</span><div class="s">limit switch tertekan</div></div>
+        <div class="tile"><div class="t">Baterai</div><span class="tag grey">Tidak dipasang</span><div class="s">demo memakai daya USB</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="num" style="right:-10px; top:-10px;">4</div>
+      <h3>Risiko trip <small>dari pc/probe01/risk</small></h3>
+      <div class="gauge">
+        <svg width="250" height="150" viewBox="0 0 250 150">
+          <path d="M 25 130 A 100 100 0 0 1 225 130" fill="none" stroke="#E1E6ED" stroke-width="22" stroke-linecap="round"/>
+          <path d="M 25 130 A 100 100 0 0 1 225 130" fill="none" stroke="#CF3F3A" stroke-width="22" stroke-linecap="round"/>
+          <text x="125" y="112" text-anchor="middle" font-family="Inter" font-size="52" font-weight="800" fill="#13233F">100</text>
+          <text x="125" y="140" text-anchor="middle" font-family="Inter" font-size="17" font-weight="800" fill="#B3302C">TINGGI</text>
+        </svg>
+      </div>
+      <div class="chips"><div class="chip">C1 <i>+60</i></div><div class="chip">C2 <i>+50</i></div><div class="chip">C4 <i>+30</i></div></div>
+      <div class="sum">Σ bobot 140, dibatasi menjadi 100</div>
+      <div class="legend">
+        <div style="background:#E2F3E8;color:#1F7A43">0–29 Rendah</div>
+        <div style="background:#FBF1CC;color:#7A5B00">30–59 Sedang</div>
+        <div style="background:#FBE3E2;color:#B3302C">60–100 Tinggi</div>
+      </div>
+    </div>
+
+    <div class="card" style="grid-column: 1 / 4;">
+      <div class="num" style="right:-10px; top:-10px;">5</div>
+      <h3>Event &amp; reason code <small>waktu server · trip berjalan</small></h3>
+      <table>
+        <tr><th style="width:130px">Waktu</th><th style="width:90px">Kode</th><th>Event</th><th style="width:220px">Nilai</th><th style="width:150px">Zona</th><th style="width:90px">Bobot</th></tr>
+        <tr><td>10:14:05</td><td><span class="code">C4</span></td><td>MOTION saat jendela beku</td><td>500 mg</td><td>TRANSIT</td><td class="w">+30</td></tr>
+        <tr><td>10:13:41</td><td><span class="code">C2</span></td><td>WEIGHT_DELTA (setelah diam 2 detik)</td><td>−200 g (baseline 1.000 g)</td><td>TRANSIT</td><td class="w">+50</td></tr>
+        <tr><td>10:13:22</td><td><span class="code">C1</span></td><td>LID_OPEN</td><td>src reed</td><td>TRANSIT</td><td class="w">+60</td></tr>
+        <tr><td>10:11:02</td><td><span class="code none">–</span></td><td>Seal (baseline berat diambil)</td><td>1.000 g</td><td>PREPARASI</td><td>0</td></tr>
+        <tr><td>10:09:30</td><td><span class="code none">–</span></td><td>Mulai trip (skor di-reset)</td><td>–</td><td>VAULT</td><td>0</td></tr>
+      </table>
+    </div>
+  </div>
+</body></html>

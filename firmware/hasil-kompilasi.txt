@@ -1,0 +1,59 @@
+PhantomCassette - hasil kompilasi firmware alat fisik hw-v1.0 (phantomcassette_probe.ino)
+Tanggal: 7 Desember 2026
+
+CARA KOMPILASI
+- Toolchain resmi Espressif dan core Arduino-ESP32 dari rilis GitHub espressif/arduino-esp32.
+- Dijalankan dengan skrip saya sendiri yang membaca platform.txt dan boards.txt lalu menjalankan resepnya
+  seperti arduino-cli (prebuild, deteksi library, compile, core.a, prelink, link, size). BUKAN Arduino IDE
+  atau arduino-cli itu sendiri (unduhan downloads.arduino.cc diblokir di lingkungan kerja saya).
+- Board: ESP32 Dev Module (esp32:esp32:esp32), semua menu bawaan:
+  CPU 240 MHz, Flash 4 MB QIO 80 MHz, Partition Scheme "Default 4MB with spiffs (1.2MB APP/1.5MB SPIFFS)",
+  PSRAM disabled, Core Debug Level none, Upload Speed 921600.
+- Library: HX711 Arduino Library 0.7.5 (Bogdan Necula / bogde). WiFi, Wire, Preferences bawaan core.
+- secrets.h: berisi nilai uji palsu (bukan kredensial siapa pun).
+- Peringatan sketch dihitung dengan -Wall -Wextra pada file sketch saja.
+
+VERSI
+  core 2.0.17  ESP-IDF 4.4.7  xtensa-esp32-elf-gcc 8.4.0  (crosstool-NG esp-2021r2-patch5)
+  core 3.3.13  ESP-IDF 5.5.6  xtensa-esp-elf-gcc 14.4.0   (crosstool-NG esp-14.4.0_20261030)
+  core 4.0.0   ESP-IDF 6.1.1  xtensa-esp-elf-gcc 15.2.0   (crosstool-NG esp-15.2.0_20251204)
+
+HASIL (semua compile + link berhasil)
+  core    varian                                               flash (program)     RAM (global)  peringatan sketch  hasil
+  2.0.17  bawaan                                               922.113 B (70%)   46.492 B (14%)                  0  OK
+  3.3.13  bawaan                                             1.087.569 B (82%)   50.072 B (15%)                  0  OK
+  4.0.0   bawaan                                             1.144.220 B (87%)   52.572 B (16%)                  0  OK
+  2.0.17  bawaan + emulasi prototipe otomatis arduino-cli      922.113 B (70%)   46.492 B (14%)                  0  OK
+  3.3.13  bawaan + emulasi prototipe otomatis arduino-cli    1.087.569 B (82%)   50.072 B (15%)                  0  OK
+  4.0.0   bawaan + emulasi prototipe otomatis arduino-cli    1.144.220 B (87%)   52.572 B (16%)                  0  OK
+  3.3.13  PRATINJAU_SKOR=1                                   1.089.105 B (83%)   50.072 B (15%)                  0  OK
+  3.3.13  HAS_BATTERY_SENSE=1                                1.095.429 B (83%)   50.160 B (15%)                  0  OK
+  3.3.13  MQTT_AKTIF=0                                         432.733 B (33%)    30.700 B (9%)                  0  OK
+  3.3.13  DEBUG_LED=0                                        1.087.517 B (82%)   50.072 B (15%)                  0  OK
+  2.0.17  PRATINJAU_SKOR=1 + HAS_BATTERY_SENSE=1               930.445 B (70%)   46.668 B (14%)                  0  OK
+  4.0.0   PRATINJAU_SKOR=1 + HAS_BATTERY_SENSE=1             1.153.760 B (88%)   52.652 B (16%)                  0  OK
+
+Catatan:
+- Ruang program maksimum 1.310.720 B (partisi bawaan). Core 4.0.0 memakai 87-88%. Bila firmware bertambah
+  besar, pilih Tools > Partition Scheme > "Minimal SPIFFS (1.9MB APP with OTA/...)" (namanya di menu core 2.0.17
+  berakhiran 190KB SPIFFS, di core 3.3.13 dan 4.0.0 berakhiran 128KB SPIFFS).
+- Di core 4.0.0 (IDF 6) esp_sleep_get_wakeup_cause() ditandai usang; firmware memakai
+  esp_sleep_get_wakeup_causes() di IDF 6 ke atas sehingga tetap 0 peringatan.
+- "emulasi prototipe" = deklarasi fungsi otomatis seperti yang dilakukan Arduino IDE (58 prototipe).
+
+UJI LOGIKA DI PC (uji-host/jalankan.sh)
+- g++ 13.3 dengan header mqtt_client.h dan esp_idf_version.h asli dari ketiga core; sensor (BH1750, MPU6050,
+  HX711, reed, tamper), Wi-Fi, NVS, deep sleep, dan broker MQTT diganti tiruan.
+- 4 varian build (A: pratinjau skor + baterai, B: bawaan terkalibrasi, C: bawaan belum dikalibrasi,
+  D: secrets.h dari secrets.h.example), 31 skenario, 226 cek.
+  core 2 (2.0.17): 226 lulus, 0 gagal, 0 peringatan
+  core 3 (3.3.13): 226 lulus, 0 gagal, 0 peringatan
+  core 4 (4.0.0) : 226 lulus, 0 gagal, 0 peringatan
+- Skenario: boot reed lux tamper weight shock freeze suspicious normal sensorfail offline mqttcmd commands
+  (varian A), boot reed lux tamper weight shock sensorfail offline mqttcmd (varian B), hw diag broker uri
+  alamat kalibrasi armedboot armedtidur (varian C), contoh (varian D).
+
+BELUM DIUJI
+- Upload dan jalan di ESP32 asli dengan sensor tim; Arduino IDE itu sendiri.
+- Mosquitto di Windows, hotspot HP, WPA3; arus deep sleep; satuan MOT_THR MPU6050.
+- Perkiraan faktor kalibrasi 100-220 count/gram (hitungan sendiri, bukan datasheet load cell).

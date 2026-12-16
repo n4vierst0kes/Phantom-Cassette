@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Proposal Phantom Cassette (Revisi 2)</title>
+<style>
+@page { size: A4; margin: 2.5cm 2.54cm 2.4cm 2.54cm; }
+html { font-family: "Times New Roman", "Liberation Serif", serif; font-size: 12pt; color: #000; }
+body { margin: 0; line-height: 1.32; }
+p { margin: 0 0 6pt 0.7cm; text-align: justify; text-indent: 1cm; orphans: 2; widows: 2; }
+p.ni { text-indent: 0; }
+.lv3 p { margin-left: 1.4cm; }
+.lv3 > ol, .lv3 > ul { margin-left: 1.4cm; }
+.lv3 table { margin-left: 1.4cm; width: calc(100% - 1.4cm); }
+em, i { font-style: italic; }
+h1.bab { text-align: center; font-size: 12pt; font-weight: bold; margin: 0 0 30pt; line-height: 1.4; break-before: page; }
+h1.bab.first { break-before: auto; }
+h2 { font-size: 12pt; font-weight: bold; margin: 16pt 0 3pt; break-after: avoid; }
+h3 { font-size: 12pt; font-weight: bold; margin: 8pt 0 2pt 0.7cm; break-after: avoid; }
+h4 { font-size: 11pt; font-weight: bold; margin: 8pt 0 2pt 0.7cm; break-after: avoid; }
+ol, ul { margin: 0 0 6pt 0.7cm; padding-left: 1.3cm; }
+li { text-align: justify; margin: 0 0 2pt; padding-left: 2pt; }
+table { border-collapse: collapse; margin: 4pt 0 10pt 0.7cm; width: calc(100% - 0.7cm); font-size: 10pt; line-height: 1.25; }
+th, td { border: 0.75pt solid #000; padding: 4pt 5pt; vertical-align: top; text-align: left; }
+th { font-weight: bold; text-align: center; vertical-align: middle; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+table.keep { break-inside: avoid; }
+p:has(+ table), p:has(+ .tcap), p:has(+ figure), p:has(+ pre), .note:has(+ table) { break-after: avoid; }
+td.c, th.c { text-align: center; }
+td.r { text-align: right; white-space: nowrap; }
+td.nw { white-space: nowrap; }
+.tcap { margin: 10pt 0 2pt 0.7cm; font-size: 10.5pt; font-weight: bold; break-after: avoid; }
+.lv3 .tcap { margin-left: 1.4cm; }
+code, .mono { font-family: "Liberation Mono", "Courier New", monospace; font-size: 8.8pt; }
+pre { font-family: "Liberation Mono", "Courier New", monospace; font-size: 8.8pt; line-height: 1.3; margin: 4pt 0 10pt 0.7cm; padding: 6pt 8pt; border: 0.75pt solid #000; white-space: pre-wrap; break-inside: avoid; }
+.tag { font-style: italic; color: #444; font-size: 10.5pt; white-space: nowrap; }
+table .tag { font-size: 9pt; }
+.note { margin: 2pt 0 10pt 0.7cm; font-size: 10pt; text-align: justify; }
+.lv3 .note { margin-left: 1.4cm; }
+figure { margin: 8pt 0 12pt 0.7cm; text-align: center; break-inside: avoid; }
+figure img { max-width: 100%; }
+figcaption { font-size: 10.5pt; margin-top: 4pt; }
+.formula { text-align: center; font-style: italic; font-size: 13pt; margin: 8pt 0 10pt 0.7cm; }
+.cover { height: 246mm; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; }
+.cover .b { font-weight: bold; }
+.cover .top { margin-top: 2mm; line-height: 1.35; }
+.cover img { width: 60mm; }
+.cover .title { line-height: 1.35; }
+.cover .rev { margin-top: 8pt; font-size: 11.5pt; }
+.cover .by { font-size: 13pt; line-height: 1.4; }
+.cover .inst { line-height: 1.35; margin-bottom: 2mm; }
+.toc-h { text-align: center; font-weight: bold; margin: 0 0 22pt; break-before: page; }
+#toc { font-family: "Arial", "Liberation Sans", sans-serif; font-size: 9pt; line-height: 1.55; }
+#toc a { color: #000; text-decoration: none; display: flex; align-items: baseline; }
+#toc .t { white-space: nowrap; }
+#toc .d { flex: 1; border-bottom: 0.9pt dotted #000; margin: 0 3pt; position: relative; top: -2.5pt; }
+#toc .p { min-width: 14pt; text-align: right; }
+#toc .l1 { font-weight: bold; }
+#toc .l2 { padding-left: 0.45cm; }
+#toc .l3 { padding-left: 1.15cm; font-weight: bold; }
+.url { word-break: break-all; font-size: 10pt; }
+ol.ref { margin-left: 0.7cm; padding-left: 0.9cm; }
+ol.ref li { margin-bottom: 4pt; text-align: left; }
+.small { font-size: 10pt; }
+</style>
+</head>
+<body>
+
+<!-- ============================== SAMPUL ============================== -->
+<div class="cover">
+  <div class="top b">PROPOSAL PROYEK<br>EMBEDDED SYSTEMS</div>
+  <img src="img/logo.png" alt="Logo BINUS University">
+  <div class="title">
+    <div class="b">PhantomCassette<br>Decoy Cash-Logistics Probe untuk Early Warning<br>Risiko Operasional Kas ATM</div>
+    <div class="rev">Versi Revisi 2, 5 Desember 2026</div>
+  </div>
+  <div class="by">
+    Oleh:<br>PPTI 22<br><br>
+    Lidya Laura Sutanto - 2802540231<br>
+    Randysta Rasta Putra - 2802539835<br>
+    Steven Jayadi Wiyanto - 2802538555<br>
+    Theofrolic Anathapindika Dean - 2802540263
+  </div>
+  <div class="inst b">PROGRAM PENDIDIKAN TEKNIK INFORMATIKA 22<br>BINA NUSANTARA UNIVERSITY<br>JAKARTA<br>2026</div>
+</div>
+
+<!-- ============================== DAFTAR ISI ============================== -->
+<div class="toc-h">DAFTAR ISI</div>
+<div id="toc"><!--TOC--></div>
+
+<!-- ============================== RIWAYAT REVISI ============================== -->
+<h1 class="bab" id="riwayat" data-toc-bab="RIWAYAT REVISI">RIWAYAT REVISI</h1>
+
+<p>Dokumen ini adalah revisi kedua proposal PhantomCassette. Struktur bab dan gaya penulisan proposal awal tetap dipertahankan. Revisi 1 memperbarui isi berdasarkan review desain tanggal 28 November 2026, paket desain untuk vendor IoT, serta draf firmware dan simulasi Wokwi tanggal 30 November 2026. Revisi 2 menyesuaikan isi dengan daftar komponen yang dikirim tim pada 5 Desember 2026 (17 item, total Rp 659.000): rencana anggaran diganti daftar tersebut, komponen yang tidak cocok dengan desain final v1 ditandai, dan bagian yang terdampak (spesifikasi, daya, pin map, pengujian, jadwal) diperbarui. Kode E1 sampai E28 merujuk ke temuan review desain, dan kode Q1 sampai Q16 merujuk ke pertanyaan klarifikasi untuk tim (Lampiran A.6).</p>
+
+<table class="keep">
+<thead><tr><th style="width:18%">Versi</th><th style="width:20%">Tanggal</th><th>Keterangan</th></tr></thead>
+<tbody>
+<tr><td>Proposal awal</td><td>Sebelum 28 Nov 2026</td><td>Versi pertama (15 halaman) yang menjadi dasar review.</td></tr>
+<tr><td>Revisi 1</td><td>5 Des 2026</td><td>Semua revisi dari review desain, paket vendor, firmware, dan simulasi diterapkan langsung ke isi proposal (40 halaman).</td></tr>
+<tr><td>Revisi 2</td><td>5 Des 2026</td><td>Dokumen ini. Proposal disesuaikan dengan daftar komponen tim, dan komponen yang bermasalah terhadap desain final v1 ditandai. File Revisi 1 tidak diubah.</td></tr>
+</tbody>
+</table>
+
+<div class="tcap">Ringkasan perubahan Revisi 2 terhadap Revisi 1</div>
+<table>
+<thead><tr><th style="width:21%">Bagian</th><th>Perubahan</th><th style="width:17%">Pertanyaan</th></tr></thead>
+<tbody>
+<tr><td>Bab I (1.5), Bab II (2.2, 2.3)</td><td>Board menjadi ESP32 DOIT DevKit V1 30 pin di atas I/O <em>shield</em>; <em>load cell</em> 20 kg; <em>reed switch</em> kaca; <em>micro limit switch</em> sebagai saklar tamper; perakitan hardware memakai jasa perakitan; anggaran mengikuti daftar tim.</td><td>Q5, Q7, Q11, Q15</td></tr>
+<tr><td>Bab IV (4.1 sampai 4.3)</td><td>Tabel arsitektur, Gambar 1, dan penempatan komponen disesuaikan. Magnet untuk <em>reed switch</em> belum ada di daftar. PIR belum memiliki kode <em>event</em>.</td><td>Q5, Q12</td></tr>
+<tr><td>Bab IV (4.4)</td><td>Spesifikasi komponen daftar tim dari datasheet dan dokumentasi distributor, termasuk board DOIT, I/O <em>shield</em>, HC-SR501, TIP122, dan <em>load cell</em> 20 kg, beserta dampak <em>load cell</em> 20 kg terhadap ambang C2.</td><td>Q5, Q12, Q14, Q16</td></tr>
+<tr><td>Bab IV (4.5)</td><td>Dua rute paket baterai untuk sel di daftar tim (1 sel atau paralel, dan 2 sel seri) beserta komponen yang belum ada. Demo tetap memakai USB sampai Q13 dijawab.</td><td>Q2, Q13</td></tr>
+<tr><td>Bab IV (4.7)</td><td>Board DOIT tidak mengubah firmware. Daftar perubahan firmware yang diperlukan bila PIR, baterai 2 sel seri, atau LDR fisik dipakai.</td><td>Q12, Q13, Q16</td></tr>
+<tr><td>Bab VI (6.1 sampai 6.3)</td><td>Jadwal dengan jasa perakitan, uji pra-daya T0 sebagai bagian uji penerimaan, dan catatan untuk T3, T4, dan T5.</td><td>Q11</td></tr>
+<tr><td>Bab VI (6.4)</td><td>BOM estimasi diganti daftar komponen tim dengan status per item, daftar komponen desain yang belum ada di daftar tim, dan ringkasan biaya terhadap anggaran Rp 300.000.</td><td>Q15</td></tr>
+<tr><td>Lampiran A.1 sampai A.4</td><td>Pin map final v1 tetap. Baris baru untuk <em>limit switch</em> (COM, NO, NC), PIR (belum ditetapkan, kandidat GPIO35), serta TIP122 dan modul LDR (tidak dihubungkan). Skematik diperbarui.</td><td>Q12, Q14, Q16</td></tr>
+<tr><td>Lampiran A.5 sampai A.7</td><td>Catatan Wokwi untuk board DOIT. Q1, Q2, Q5, Q7, dan Q11 diperbarui; Q12 sampai Q16 ditambahkan; hal yang belum terverifikasi dari komponen baru.</td><td>Q1 sampai Q16</td></tr>
+<tr><td>Daftar Pustaka</td><td>Sumber spesifikasi board DOIT, I/O <em>shield</em>, HC-SR501, TIP122, dan <em>load cell</em> 20 kg.</td><td>-</td></tr>
+<tr><td>Nama file</td><td>"Proposal_Phantom_Cassette_Revisi2.pdf". File Revisi 1 tetap ada dan tidak diubah.</td><td>-</td></tr>
+</tbody>
+</table>
+
+<div class="tcap">Ringkasan perubahan Revisi 1 terhadap proposal awal</div>
+<table>
+<thead><tr><th style="width:21%">Bagian</th><th>Perubahan</th><th style="width:17%">Temuan</th></tr></thead>
+<tbody>
+<tr><td>Seluruh dokumen</td><td>Satu pin map final menjadi acuan tunggal untuk breadboard, simulasi Wokwi, dan firmware. Kode event diseragamkan menjadi C1 sampai C9.</td><td>E1, E7</td></tr>
+<tr><td>Bab I (1.4)</td><td>Paragraf pembuka yang tersalin dari 1.2 diganti dengan tujuan dan manfaat; ditambah 1.4.3 Manfaat.</td><td>E28</td></tr>
+<tr><td>Bab I (1.5), Bab II</td><td>Lingkup build fisik ditetapkan: sensor inti dan saklar tamper. GPS, DHT22, RGB LED, dan buzzer dihapus. Dashboard dipindah ke laptop tim. Simulasi Wokwi dan paket baterai opsional ditambahkan.</td><td>E16, E22, E26, E27</td></tr>
+<tr><td>Bab III</td><td>Ejaan "Inisialiasi" diperbaiki. Alur kerja diperinci: mode Live dan Armed, pembagian deteksi probe dan server, antrean event. Aturan per zona, alur trip, dan skenario 3.3.3 ditambahkan.</td><td>E6, E8, E11, E12, E14, E20, E28</td></tr>
+<tr><td>Bab IV (4.1 sampai 4.3)</td><td>Arsitektur memakai Mosquitto, Node-RED, dan FlowFuse Dashboard. Load cell dipasang di antara dua pelat kaku dan reed switch memakai casing. Kalimat tersalin di bawah 4.3.1 dihapus. Tabel event C1 sampai C9 dengan ambang awal, skor per trip, C5 dihitung maksimal dua kali.</td><td>E5, E7, E8, E9, E10, E23, E28</td></tr>
+<tr><td>Bab IV (4.4 sampai 4.7, baru)</td><td>Spesifikasi komponen dari datasheet. Daya: USB untuk MVP, paket baterai opsional dengan AP2112K-3.3, HX711 hanya di 3V3, perhitungan target 72 jam. Topik MQTT, QoS, Last Will, antrean 32 event. Firmware sim-v1.0.</td><td>E2, E3, E4, E11, E12, E13, E14, E19, E20, E21, E24</td></tr>
+<tr><td>Bab V</td><td>Web server di ESP32 diganti Mosquitto, Node-RED, dan FlowFuse Dashboard. Alur data server dan konfigurasi keamanan broker ditambahkan.</td><td>E5, E6, E13, E15</td></tr>
+<tr><td>Bab VI</td><td>Timeline dengan kriteria lulus dan buffer, usulan peran, rencana pengujian T1 sampai T16, dan rencana anggaran (BOM).</td><td>E17, E25</td></tr>
+<tr><td>Daftar Pustaka (baru)</td><td>Datasheet dan dokumentasi yang menjadi dasar spesifikasi.</td><td>-</td></tr>
+<tr><td>Lampiran A.1, A.2</td><td>Tabel pin dan diagram diganti pin map final v1 dan skematik dengan designator. Tidak ada lagi pin ganda; GPIO16/17 tidak dipakai.</td><td>E1, E4, E18</td></tr>
+<tr><td>Lampiran A.3 sampai A.7 (baru)</td><td>Netlist, komponen pendukung, simulasi Wokwi, asumsi Q1 sampai Q11, dan daftar hal yang belum terverifikasi.</td><td>-</td></tr>
+<tr><td>Nama file</td><td>"Proporsal_Phantom_Cassette.pdf" menjadi "Proposal_Phantom_Cassette_Revisi1.pdf".</td><td>E28</td></tr>
+</tbody>
+</table>
+
+<div class="tcap">Penandaan di dalam dokumen</div>
+<table class="keep">
+<thead><tr><th style="width:26%">Tanda</th><th>Arti</th></tr></thead>
+<tbody>
+<tr><td><span class="tag">[Asumsi Qn]</span></td><td>Keputusan memakai asumsi default karena pertanyaan klarifikasi Qn belum dijawab tim. Jawaban yang berbeda berarti bagian tersebut direvisi.</td></tr>
+<tr><td><span class="tag">[Belum diverifikasi]</span></td><td>Nilai atau perilaku yang belum diukur atau diuji di hardware. Cara memeriksanya ada di Lampiran A.7.</td></tr>
+<tr><td>Nilai awal</td><td>Semua ambang deteksi adalah nilai awal di firmware dan ditetapkan ulang dari data uji minggu 4.</td></tr>
+<tr><td><span class="tag">[Di luar desain v1]</span></td><td>Komponen ada di daftar belanja tim tetapi belum memiliki fungsi, pin, atau kode <em>event</em> di desain final v1. Komponen ini tidak dipasang sampai pertanyaan terkait dijawab.</td></tr>
+<tr><td><span class="tag">[Tidak ada di daftar]</span></td><td>Komponen dibutuhkan desain final v1 tetapi tidak ada di daftar belanja tim (rincian di 6.4).</td></tr>
+</tbody>
+</table>
+
+<div class="tcap">Status pekerjaan per 5 Desember 2026</div>
+<table class="keep">
+<thead><tr><th style="width:34%">Bagian</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Desain hardware (pin map final v1)</td><td>Selesai di atas kertas dan tetap berlaku untuk board DOIT 30 pin dari daftar tim; belum dirakit.</td></tr>
+<tr><td>Daftar komponen tim</td><td>Diterima 5 Des 2026 (17 item, Rp 659.000). Tiga item di luar desain (PIR, TIP122, modul LDR), paket baterai belum lengkap, dan beberapa komponen desain belum ada di daftar (6.4).</td></tr>
+<tr><td>Firmware probe</td><td>Draf sim-v1.0. Terkompilasi dan ter-link dengan toolchain resmi Espressif pada core Arduino-ESP32 2.0.17, 3.3.13, dan 4.0.0; logikanya lulus 126 pemeriksaan per core di PC dengan sensor dan broker tiruan.</td></tr>
+<tr><td>Simulasi Wokwi</td><td>Paket siap dibuka; belum dijalankan di situs Wokwi.</td></tr>
+<tr><td>Server Node-RED dan dashboard</td><td>Belum dibuat; topik, payload, dan aturan skor sudah dispesifikasikan.</td></tr>
+<tr><td>Uji di hardware fisik</td><td>Belum.</td></tr>
+<tr><td>Pertanyaan klarifikasi Q1 sampai Q16</td><td>Q7 terjawab, sedangkan Q1 dan Q11 sebagian terjawab oleh daftar komponen tim. Sisanya, termasuk Q12 sampai Q16 yang baru, belum dijawab; dokumen memakai asumsi default.</td></tr>
+</tbody>
+</table>
+
+<!-- ============================== BAB I ============================== -->
+<h1 class="bab" id="bab1" data-toc-bab="BAB I" data-toc-title="PENDAHULUAN">BAB I <br>PENDAHULUAN</h1>
+
+<h2 id="s11" data-toc="2">1.1 Ringkasan</h2>
+<p>Rantai logistik kas ATM mulai dari <em>vault</em>, ruang preparasi, transit <em>cash-in-transit</em> (CIT), hingga mesin ATM adalah salah satu titik eksposur risiko fisik terbesar pada perbankan. Masalahnya, penyimpangan biasanya baru ketahuan saat rekonsiliasi, ketika kerugian sudah terjadi.</p>
+<p><em>PhantomCassette</em> adalah prototipe kaset kas <em>decoy</em> (umpan) berbasis <em>Internet of Things</em> (IoT). Kaset ini dibuat menyerupai kaset kas asli namun tidak berisi uang; di dalamnya tertanam mikrokontroler ESP32 dan beberapa sensor murah. Prototipe mencatat bagaimana kaset diperlakukan, yaitu apakah tutupnya dibuka, apakah beratnya berubah, apakah bergerak di waktu terlarang, dan apakah kompartemen probe dibongkar. Setiap penyimpangan dikirim lewat MQTT ke server Node-RED yang mengubahnya menjadi <em>risk indicator</em> dan menampilkannya di <em>dashboard</em>.</p>
+<p>Karena ini adalah proyek mata kuliah <em>Embedded System</em> dengan durasi ± 7 minggu dan anggaran ± Rp 300.000, fokus utamanya adalah membuktikan konsep (<em>proof-of-concept</em>) terkait alurnya, yaitu integrasi sensor → mikrokontroler → komunikasi data → logika deteksi → visualisasi. Komponen yang mahal atau sulit diperoleh (GPS, modem seluler, CCTV, kendaraan CIT nyata) tidak dibeli, melainkan disimulasikan melalui data uji atau penggantian maket. Rangkaian dan firmware juga disimulasikan di Wokwi agar logika dapat diuji sebelum hardware dirakit.</p>
+
+<h2 id="s12" data-toc="2">1.2 Latar Belakang</h2>
+<p>Kontrol keamanan yang ada (CCTV dan <em>access control</em>) mengawasi area/ruang, bukan aset. Keduanya tidak tahu kaset mana yang diperlakukan tidak wajar. Idenya: jika kasetnya sendiri bisa melapor ketika diperlakukan menyimpang, bank memperoleh sinyal dini yang spesifik terhadap aset.</p>
+<p>Konsep ini menarik bagi kelompok karena menyatukan banyak materi inti sekaligus dalam satu proyek, yaitu pembacaan <em>sensor digital/analog</em> (I2C, input digital, dan ADC), <em>interrupt</em> (<em>reed switch</em>, saklar tamper, dan <em>motion interrupt</em> MPU6050), komunikasi nirkabel (Wi-Fi/MQTT), manajemen daya (<em>deep sleep</em>), pengolahan data di <em>edge</em>, dan visualisasi <em>real-time</em>.</p>
+
+<h2 id="s13" data-toc="2">1.3 Rumusan Masalah</h2>
+<table class="keep">
+<thead><tr><th style="width:8%">No.</th><th style="width:42%">Masalah</th><th>Relevansi ke Proyek</th></tr></thead>
+<tbody>
+<tr><td>1.</td><td>Banyak titik serah terima membuat visibilitas rendah</td><td>Prototipe mensimulasikan perpindahan kaset antar-titik (VAULT, PREPARASI, TRANSIT, ATM)</td></tr>
+<tr><td>2.</td><td>Deteksi penyimpangan bersifat retrospektif</td><td>Prototipe mendemonstrasikan deteksi <em>real-time</em> (target kurang dari 5 detik di mode Live, uji T13)</td></tr>
+<tr><td>3.</td><td>Kontrol berpusat pada area, bukan aset</td><td>Prototipe memantau aset (kaset) langsung melalui sensor</td></tr>
+</tbody>
+</table>
+
+<h2 id="s14" data-toc="2">1.4 Tujuan dan Manfaat</h2>
+<p>Proyek ini bertujuan membuktikan bahwa kaset <em>decoy</em> bersensor dapat mendeteksi perlakuan menyimpang terhadap aset dan melaporkannya sebagai sinyal dini yang dapat dijelaskan. Tujuan dibagi menjadi tujuan akademik dan tujuan fungsional, diikuti manfaat yang diharapkan.</p>
+<h3 id="s141" data-toc="3">1.4.1 Tujuan Akademik</h3>
+<div class="lv3"><ol>
+<li>Mengintegrasikan beberapa sensor ke satu mikrokontroler ESP32 melalui I2C, input digital, dan ADC (monitor tegangan baterai di GPIO33 bila paket baterai dipakai, serta LDR di simulasi Wokwi).</li>
+<li>Menerapkan komunikasi data nirkabel (Wi-Fi + MQTT dengan QoS 1 dan <em>Last Will</em>) dari perangkat ke server dan <em>dashboard</em>.</li>
+<li>Menerapkan <em>interrupt</em> dan manajemen daya (<em>deep sleep</em> dengan <em>wake</em> dari pin dan timer).</li>
+<li>Membangun logika deteksi (<em>rule-based</em>) dan visualisasi data <em>real-time</em>.</li>
+</ol></div>
+<h3 id="s142" data-toc="3">1.4.2 Tujuan Fungsional</h3>
+<div class="lv3"><ol>
+<li>Mendeteksi <em>event</em> kunci: tutup dibuka, berat berubah, gerakan di waktu terlarang, guncangan berulang, kompartemen probe dibuka, probe <em>offline</em>, dan sensor gagal.</li>
+<li>Mengubah <em>event</em> menjadi skor risiko per trip dan menampilkannya di <em>dashboard</em> beserta <em>reason code</em>.</li>
+<li>Mendemonstrasikan skenario normal vs. mencurigakan dengan hasil yang dapat diulang.</li>
+</ol></div>
+<h3 id="s143" data-toc="3">1.4.3 Manfaat</h3>
+<div class="lv3"><ol>
+<li>Bagi tim: pengalaman membangun sistem <em>embedded</em> utuh, dari <em>wiring</em> dan firmware sampai server dan <em>dashboard</em>, termasuk pengujian yang terukur.</li>
+<li>Bagi pembaca: gambaran konsep <em>early warning</em> yang berfokus pada aset sebagai pelengkap CCTV dan <em>access control</em> yang berfokus pada area.</li>
+<li>Bagi pengembangan berikutnya: desain, firmware, dan daftar uji yang terdokumentasi sebagai dasar bila konsep ini dikembangkan lebih lanjut.</li>
+</ol></div>
+
+<h2 id="s15" data-toc="2">1.5 Ruang Lingkup &amp; Batasan</h2>
+<h3 id="s151" data-toc="3">1.5.1 Modul yang Dikerjakan</h3>
+<div class="lv3"><ol>
+<li>Satu unit probe ESP32 DOIT DevKit V1 di atas I/O <em>shield</em>, dirakit jasa perakitan, dengan sensor nyata: <em>reed switch</em> kaca dan BH1750 (tutup), HX711 + <em>load cell</em> 20 kg (berat), MPU6050 (gerak), dan <em>limit switch</em> tamper (kompartemen probe). <span class="tag">[Asumsi Q1, Q5, Q11]</span></li>
+<li>Firmware probe dengan mode Live (demo) dan mode Armed (hemat daya).</li>
+<li>Komunikasi data via Wi-Fi ke <em>broker</em> MQTT lokal (Mosquitto 2.x) di laptop tim. <span class="tag">[Asumsi Q3]</span></li>
+<li>Server aturan Node-RED dan <em>dashboard</em> web (FlowFuse Dashboard) untuk menampilkan status, <em>event</em>, skor, dan <em>log</em>.</li>
+<li>Maket kaset sederhana (kardus) dengan pelat kaku untuk <em>load cell</em> sebagai <em>enclosure</em>. <span class="tag">[Asumsi Q9]</span></li>
+<li>Simulasi rangkaian dan firmware di Wokwi.</li>
+<li>Opsional: paket baterai 18650. Sel, <em>holder</em>, dan <em>charger</em> sudah dibeli, tetapi rutenya belum ditetapkan (4.5). <span class="tag">[Asumsi Q2, Q13]</span></li>
+<li>PIR, TIP122, dan modul LDR dari daftar tim belum punya fungsi di desain dan tidak dipasang (Q12, Q14, Q16). <span class="tag">[Di luar desain v1]</span></li>
+</ol></div>
+<h3 id="s152" data-toc="3">1.5.2 Modul yang Disimulasikan</h3>
+<div class="lv3"><ol>
+<li>GPS &amp; pelacakan rute → disimulasikan dengan koordinat <em>dummy</em> per zona di <em>dashboard</em>. Zona dipilih operator lewat tombol zona; node <em>checkpoint</em> (ESP32 kedua) menjadi opsi pengembangan. <span class="tag">[Asumsi Q4]</span></li>
+<li>Modem seluler (LTE-M/NB-IoT) → diganti Wi-Fi; transit dimodelkan sebagai jaringan yang terputus sementara (<em>hotspot</em> dimatikan), dan <em>event</em> disimpan di antrean probe sampai tersambung kembali.</li>
+<li>Kendaraan CIT, <em>vault</em>, CCTV nyata → dimodelkan sebagai stasiun di atas meja.</li>
+</ol></div>
+<h3 id="s153" data-toc="3">1.5.3 Batasan</h3>
+<div class="lv3"><ol>
+<li>Prototipe dibuat untuk bahan edukasi, bukan produk siap-pakai, dan tidak terhubung ke sistem bank mana pun.</li>
+<li>Tidak berisi uang asli, menggunakan pemberat biasa.</li>
+<li>Akurasi sensor murah terbatas; fokus pada demonstrasi konsep, bukan presisi industri. Semua ambang deteksi adalah nilai awal dan ditetapkan ulang dari data uji.</li>
+<li>Anggaran awal dibatasi Rp 300.000, dan daftar belanja tim melebihinya (rincian dan opsi penghematan di 6.4). <span class="tag">[Asumsi Q15]</span></li>
+<li>Daya demo berasal dari USB (laptop atau <em>power bank</em>). Target 72 jam hanya realistis di mode Armed dan dibuktikan dengan uji arus T14. <span class="tag">[Asumsi Q2]</span></li>
+<li>Wi-Fi di ruang demo tidak mewakili kondisi brankas baja atau kendaraan CIT, tempat sinyal nirkabel bisa hilang sama sekali.</li>
+</ol></div>
+
+<!-- ============================== BAB II ============================== -->
+<h1 class="bab" id="bab2" data-toc-bab="BAB II" data-toc-title="KONSEP">BAB II <br>KONSEP</h1>
+
+<h2 id="s21" data-toc="2">2.1 Gambaran Umum</h2>
+<p><em>PhantomCassette</em> bekerja seperti <em>mystery shopper</em>: kaset tampak biasa, diperlakukan biasa, tetapi diam-diam melaporkan perlakuan yang diterimanya. Pada skala prototipe, perlakuan ini diperagakan saat demo. Probe hanya mendeteksi dan melaporkan <em>event</em>; penilaian risiko dilakukan server dengan memperhitungkan zona dan jadwal.</p>
+
+<h2 id="s22" data-toc="2">2.2 Komponen Sistem</h2>
+<table class="keep">
+<thead><tr><th style="width:24%">Komponen</th><th>Peran</th><th style="width:26%">Status</th></tr></thead>
+<tbody>
+<tr><td>Probe ESP32 (ESP32 DOIT DevKit V1 30 pin di I/O <em>shield</em>)</td><td>Otak + pembaca sensor + pengirim data</td><td>Dibeli (fisik), dirakit jasa perakitan <span class="tag">[Asumsi Q11]</span></td></tr>
+<tr><td>Sensor Set</td><td>Tutup: <em>reed switch</em> kaca + BH1750; berat: HX711 + <em>load cell</em> 20 kg; gerak: MPU6050; tamper: <em>micro limit switch</em></td><td>Dibeli (fisik); magnet <em>reed</em> belum ada di daftar</td></tr>
+<tr><td>Komponen di luar desain v1</td><td>PIR HC-SR501, TIP122, modul LDR (ada di daftar tim, belum punya fungsi di desain)</td><td>Dibeli, tidak dipasang (Q12, Q14, Q16)</td></tr>
+<tr><td><em>Broker</em> + server aturan</td><td>Mosquitto 2.x (autentikasi + ACL) dan Node-RED: zona, jadwal, skor per trip, <em>log</em></td><td>Dibuat (<em>software</em> gratis, laptop tim)</td></tr>
+<tr><td>Dashboard</td><td>FlowFuse Dashboard: status, sensor, <em>event</em>, skor, tombol kendali</td><td>Dibuat (<em>software</em> gratis)</td></tr>
+<tr><td>Zona dan <em>checkpoint</em></td><td>Tombol zona di <em>dashboard</em>; node <em>checkpoint</em> kedua sebagai opsi</td><td>Disimulasikan</td></tr>
+<tr><td>Simulasi Wokwi</td><td>Rangkaian dan firmware yang sama untuk uji tanpa hardware</td><td>Dibuat (akun gratis)</td></tr>
+<tr><td>Paket baterai</td><td>2 sel 18650 + <em>holder</em> 2 slot + modul <em>charger</em> (daftar tim); regulator AP2112K-3.3 belum ada</td><td>Opsional (minggu 6), belum dipasang (Q13)</td></tr>
+</tbody>
+</table>
+
+<h2 id="s23" data-toc="2">2.3 Strategi</h2>
+<p>Dengan anggaran awal ± Rp 300.000, proyek memakai pendekatan <em>hybrid</em> yang menggabungkan metode pengerjaan mandiri dengan pemanfaatan beberapa aset digital siap pakai yang terjangkau. Alokasi dana yang terbatas ini menuntut efisiensi tinggi, sehingga tim memaksimalkan alat (<em>tools</em>) gratis dan hanya mengeluarkan biaya untuk komponen krusial. Daftar belanja tim per 5 Desember 2026 berjumlah Rp 409.000 untuk komponen dan Rp 659.000 bila jasa perakitan ikut dihitung, sehingga melebihi anggaran awal; rincian dan opsi penghematan ada di 6.4. <span class="tag">[Asumsi Q15]</span></p>
+<h3 id="s231" data-toc="3">2.3.1 Nyata (<em>Hardware</em>)</h3>
+<div class="lv3"><p>Satu probe ESP32 (DOIT DevKit V1 di atas I/O <em>shield</em>) dengan sensor inti yang paling menunjukkan konsep perlakuan aset: buka tutup (<em>reed switch</em> + BH1750), perubahan berat (HX711 + <em>load cell</em>), gerak (MPU6050), dan pembongkaran kompartemen probe (<em>limit switch</em> sebagai saklar tamper). PIR, TIP122, dan modul LDR dari daftar tim belum menjadi bagian desain (Q12, Q14, Q16).</p></div>
+<h3 id="s232" data-toc="3">2.3.2 Simulasi (<em>Software</em>)</h3>
+<div class="lv3"><p>Lokasi/GPS, rute transit, dan <em>checkpoint</em> dimodelkan melalui tombol zona di <em>dashboard</em> dan interaksi manual saat demo. Seluruh rangkaian juga dimodelkan di Wokwi dengan pin map yang sama, sehingga firmware dapat diuji dan demo dapat dilatih sebelum komponen tiba.</p></div>
+<p>Pendekatan ini umum dan sah dalam proyek <em>Embedded System</em> karena inti pembelajaran (sensor → MCU → komunikasi → logika → visualisasi) tetap terpenuhi tanpa biaya tinggi.</p>
+
+<h2 id="s24" data-toc="2">2.4 Prinsip Desain</h2>
+<table class="keep">
+<thead><tr><th style="width:9%">No.</th><th style="width:27%">Prinsip</th><th>Penjelasan</th></tr></thead>
+<tbody>
+<tr><td>2.4.1</td><td><em>Object, not people</em></td><td>Yang dipantau adalah kaset (aset), bukan orang.</td></tr>
+<tr><td>2.4.2</td><td><em>Signal, not verdict</em></td><td><em>Output</em> berupa indikator risiko untuk ditafsirkan manusia.</td></tr>
+<tr><td>2.4.3</td><td><em>Low-cost</em></td><td>Memakai komponen termurah yang cukup untuk membuktikan konsep.</td></tr>
+<tr><td>2.4.4</td><td><em>Explainable</em></td><td>Setiap <em>alert</em> disertai alasan (<em>reason code</em>) yang mudah dijelaskan saat demo.</td></tr>
+<tr><td>2.4.5</td><td><em>Edge detects, server decides</em></td><td>Probe mendeteksi <em>event</em> mentah (<em>debounce</em>, filter, kondisi diam); zona, jadwal, dan skor dihitung server sehingga aturan bisa diubah tanpa memprogram ulang probe.</td></tr>
+<tr><td>2.4.6</td><td><em>Fail-visible</em></td><td>Upaya melumpuhkan probe juga menjadi sinyal: probe hilang (<em>Last Will</em>), kompartemen dibongkar (tamper), atau sensor gagal dibaca.</td></tr>
+</tbody>
+</table>
+
+<!-- ============================== BAB III ============================== -->
+<h1 class="bab" id="bab3" data-toc-bab="BAB III" data-toc-title="CARA KERJA">BAB III <br>CARA KERJA</h1>
+
+<h2 id="s31" data-toc="2">3.1 Alur Kerja Prototipe</h2>
+<h3 id="s311" data-toc="3">3.1.1 Inisialisasi</h3>
+<div class="lv3"><p>ESP32 menyala, memuat data tersimpan di NVS (faktor kalibrasi, <em>tare</em>, status <em>seal</em>, mode, dan nomor urut <em>event</em>), menginisialisasi sensor, dan memeriksa identitas MPU6050 (register WHO_AM_I). Probe terhubung ke Wi-Fi dan ke <em>broker</em> MQTT dengan <em>username</em> dan <em>password</em>, memasang <em>Last Will</em> <code>offline</code>, lalu mengirim status <code>online</code>. <em>Baseline</em> berat tidak diambil saat menyala, melainkan saat operator menekan Seal di zona PREPARASI.</p></div>
+<h3 id="s312" data-toc="3">3.1.2 Observasi</h3>
+<div class="lv3"><p>Pada mode Live (demo), probe membaca MPU6050 tiap 20 ms, BH1750 tiap 100 ms, dan HX711 dengan rata-rata bergerak 8 sampel, lalu mengirim telemetri tiap 2 detik. Pada mode Armed, ESP32 masuk <em>deep sleep</em> dan bangun karena tutup dibuka, tamper, gerakan (<em>wake</em> ext1 pada GPIO25, GPIO26, dan GPIO27), atau timer <em>heartbeat</em> 5 menit.</p></div>
+<h3 id="s313" data-toc="3">3.1.3 Deteksi</h3>
+<div class="lv3"><p>Deteksi dibagi dua. Probe mendeteksi <em>event</em> mentah dengan <em>debounce</em>, filter, dan syarat kondisi diam; misalnya perubahan berat baru dinilai setelah kaset diam 2 detik. Server Node-RED menambahkan konteks zona, jendela beku, dan jadwal <em>checkpoint</em>, lalu menentukan <em>reason code</em>.</p></div>
+<h3 id="s314" data-toc="3">3.1.4 Pelaporan</h3>
+<div class="lv3"><p><em>Event</em> dikirim lewat MQTT dengan QoS 1 dan nomor urut (<code>seq</code>). Bila Wi-Fi putus, <em>event</em> disimpan di antrean probe (32 <em>event</em>) dan dikirim ulang setelah tersambung; server membuang nomor urut ganda. Server mencatat <em>event</em> dengan waktu server sebagai <em>log</em> dan menghitung skor trip.</p></div>
+<h3 id="s315" data-toc="3">3.1.5 Respons</h3>
+<div class="lv3"><p>Tier skor muncul di <em>dashboard</em>. <em>Alert</em> merah harus di-<em>acknowledge</em> operator dan tercatat di <em>log</em>; presenter menjelaskan <em>reason code</em>-nya.</p></div>
+
+<h2 id="s32" data-toc="2">3.2 Logika Deteksi Penyimpangan</h2>
+<p>Perlakuan sah hanya terjadi pada kondisi tertentu (misalnya, tutup hanya boleh dibuka di zona preparasi). Aktivitas di luar aturan (tutup dibuka di zona terlarang, berat berubah setelah disegel, gerak di jendela beku, kompartemen probe dibongkar) menjadi sinyal penyimpangan. Aturan dievaluasi per trip, yaitu satu perjalanan kaset dari VAULT sampai ATM.</p>
+<table class="keep">
+<thead><tr><th style="width:15%">Zona</th><th style="width:42%">Perlakuan yang sah</th><th>Contoh sinyal penyimpangan</th></tr></thead>
+<tbody>
+<tr><td>VAULT</td><td>Operator menekan Mulai trip; kaset disimpan.</td><td>Tutup dibuka (C1); kaset bergerak saat jendela beku aktif (C4)</td></tr>
+<tr><td>PREPARASI</td><td>Tutup dibuka dan isi diubah. Operator menekan Seal: tutup harus tertutup, lalu <em>baseline</em> berat diambil.</td><td>C1 dan C2 tidak dinilai di zona ini</td></tr>
+<tr><td>TRANSIT</td><td>Kaset diangkat dan dibawa; probe boleh <em>offline</em> sampai batas waktu transit.</td><td>Tutup dibuka (C1), berat berubah dari <em>baseline</em> (C2), guncangan berulang (C5), <em>checkpoint</em> terlewat (C3)</td></tr>
+<tr><td>ATM</td><td>Kaset diserahkan; operator menutup trip, skor akhir dan <em>log</em> disimpan.</td><td>Tutup dibuka (C1) atau berat berubah (C2) sebelum trip ditutup</td></tr>
+</tbody>
+</table>
+<p class="ni" style="margin-left:0.7cm">Kode C7 (tamper), C8 (probe <em>offline</em> tidak terjadwal), dan C9 (sensor gagal) berlaku di semua zona. C4 berlaku setiap kali jendela beku aktif.</p>
+
+<h2 id="s33" data-toc="2">3.3 Skenario Uji</h2>
+<h3 id="s331" data-toc="3">3.3.1 Normal</h3>
+<div class="lv3"><p>Trip dimulai di VAULT, kaset dibawa ke preparasi, tutup dibuka dan isi disiapkan di zona yang benar, lalu kaset disegel (Seal). Kaset dibawa melewati TRANSIT ke ATM tanpa dibuka dan trip ditutup → skor 0 (hijau).</p></div>
+<h3 id="s332" data-toc="3">3.3.2 Mencurigakan</h3>
+<div class="lv3"><p>Setelah disegel, tutup dibuka di TRANSIT (C1, bobot 60), pemberat dikurangi (C2, bobot 50), dan kaset digerakkan saat jendela beku aktif (C4, bobot 30). Jumlahnya 140 dan dibatasi menjadi 100 → skor tinggi (merah) → <em>alert</em>.</p></div>
+<h3 id="s333" data-toc="3">3.3.3 Gangguan terhadap Probe</h3>
+<div class="lv3"><p>Kompartemen probe dibuka (C7), daya probe dicabut sehingga <em>broker</em> mengirim status <code>offline</code> lewat <em>Last Will</em> (C8), dan kabel sensor dilepas sehingga pembacaan gagal 3 kali berturut-turut (C9). Skenario ini menunjukkan bahwa upaya melumpuhkan <em>decoy</em> juga menjadi sinyal. Bobot C7, C8, dan C9 masih berupa usulan (4.3.1).</p></div>
+
+<!-- ============================== BAB IV ============================== -->
+<h1 class="bab" id="bab4" data-toc-bab="BAB IV" data-toc-title="ARSITEKTUR &amp; SPESIFIKASI PERANGKAT">BAB IV <br>ARSITEKTUR &amp; SPESIFIKASI PERANGKAT</h1>
+
+<h2 id="s41" data-toc="2">4.1 Arsitektur (Prototipe)</h2>
+<table class="keep">
+<thead><tr><th style="width:15%">Layer</th><th style="width:42%">Komponen</th><th>Fungsi</th></tr></thead>
+<tbody>
+<tr><td>Fisik</td><td>Maket kaset (kardus) + pelat MDF/akrilik untuk <em>load cell</em></td><td>Wadah probe menyerupai kaset; dudukan timbangan yang kaku</td></tr>
+<tr><td>Sensor</td><td>BH1750 + <em>reed switch</em> kaca; HX711 + <em>load cell</em> 20 kg; MPU6050; <em>limit switch</em> tamper</td><td>Deteksi tutup, berat, gerak, dan pembongkaran probe</td></tr>
+<tr><td><em>Edge</em></td><td>ESP32 DOIT DevKit V1 30 pin di I/O <em>shield</em>, firmware Arduino-ESP32</td><td>Baca sensor, deteksi <em>event</em> mentah, antrean <em>event</em>, <em>deep sleep</em></td></tr>
+<tr><td>Konektivitas</td><td>Wi-Fi (WPA2-Personal) → MQTT 3.1.1</td><td><em>Event</em> QoS 1, telemetri QoS 0, status dengan <em>Last Will</em></td></tr>
+<tr><td><em>Backend</em></td><td>Mosquitto 2.x (<em>password</em> + ACL) + Node-RED di laptop tim</td><td>Terima <em>event</em>, buang duplikat, konteks zona, skor per trip, <em>log</em> SQLite/CSV</td></tr>
+<tr><td><em>Dashboard</em></td><td>FlowFuse Dashboard (di <em>browser</em>)</td><td>Status, sensor <em>live</em>, <em>event</em>, skor, tier, tombol kendali</td></tr>
+</tbody>
+</table>
+
+<figure>
+<svg viewBox="0 0 640 330" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Liberation Sans, Arial, sans-serif" role="img" aria-label="Arsitektur sistem PhantomCassette">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker>
+  </defs>
+  <!-- Probe -->
+  <rect x="4" y="34" width="172" height="262" rx="6" fill="#eef3fb" stroke="#222" stroke-width="1.2"/>
+  <text x="90" y="56" text-anchor="middle" font-size="13" font-weight="bold">Probe PhantomCassette</text>
+  <text x="90" y="72" text-anchor="middle" font-size="10">U1 ESP32 DOIT DevKit V1</text>
+  <line x1="14" y1="82" x2="166" y2="82" stroke="#8aa0c0" stroke-width="0.8"/>
+  <text x="14" y="99" font-size="10">S1 reed + U2 BH1750: tutup</text>
+  <text x="14" y="115" font-size="10">U4 HX711 + LC1 20 kg: berat</text>
+  <text x="14" y="131" font-size="10">U3 MPU6050: gerak, INT</text>
+  <text x="14" y="147" font-size="10">S2 limit switch: tamper</text>
+  <line x1="14" y1="158" x2="166" y2="158" stroke="#8aa0c0" stroke-width="0.8"/>
+  <text x="14" y="175" font-size="10">Debounce, filter,</text>
+  <text x="14" y="191" font-size="10">syarat diam untuk berat</text>
+  <text x="14" y="207" font-size="10">Antrean 32 event (RTC)</text>
+  <text x="14" y="223" font-size="10">Nomor urut event di NVS</text>
+  <text x="14" y="239" font-size="10">Mode Live atau Armed</text>
+  <text x="14" y="255" font-size="10">(deep sleep, wake ext1</text>
+  <text x="14" y="271" font-size="10">GPIO25/26/27 + timer)</text>
+  <text x="14" y="288" font-size="9.5" font-style="italic" fill="#444">Daya: USB 5 V (MVP)</text>
+
+  <!-- Laptop boundary -->
+  <rect x="272" y="8" width="364" height="314" rx="8" fill="none" stroke="#777" stroke-width="1" stroke-dasharray="5 4"/>
+  <text x="282" y="25" font-size="10" font-style="italic" fill="#444">Laptop tim [Asumsi Q3]</text>
+
+  <!-- Broker -->
+  <rect x="290" y="44" width="128" height="108" rx="6" fill="#fdf3e1" stroke="#222" stroke-width="1.2"/>
+  <text x="354" y="64" text-anchor="middle" font-size="13" font-weight="bold">Mosquitto 2.x</text>
+  <text x="354" y="80" text-anchor="middle" font-size="10">broker MQTT</text>
+  <text x="354" y="100" text-anchor="middle" font-size="10">listener 1883</text>
+  <text x="354" y="116" text-anchor="middle" font-size="10">password + ACL</text>
+  <text x="354" y="132" text-anchor="middle" font-size="10">Last Will: offline</text>
+
+  <!-- Node-RED -->
+  <rect x="466" y="44" width="164" height="144" rx="6" fill="#fbe9e9" stroke="#222" stroke-width="1.2"/>
+  <text x="548" y="64" text-anchor="middle" font-size="13" font-weight="bold">Node-RED</text>
+  <text x="548" y="80" text-anchor="middle" font-size="10">server aturan</text>
+  <text x="476" y="100" font-size="10">Buang seq ganda</text>
+  <text x="476" y="116" font-size="10">Konteks zona, jendela beku</text>
+  <text x="476" y="132" font-size="10">State machine trip</text>
+  <text x="476" y="148" font-size="10">Skor dan tier per trip</text>
+  <text x="476" y="164" font-size="10">C3, C8 (jam server)</text>
+
+  <!-- Log -->
+  <rect x="290" y="226" width="128" height="84" rx="6" fill="#f2f2f2" stroke="#222" stroke-width="1.2"/>
+  <text x="354" y="252" text-anchor="middle" font-size="12.5" font-weight="bold">Log per trip</text>
+  <text x="354" y="270" text-anchor="middle" font-size="10">SQLite atau CSV</text>
+  <text x="354" y="286" text-anchor="middle" font-size="10">dengan waktu server</text>
+
+  <!-- Dashboard -->
+  <rect x="466" y="226" width="164" height="84" rx="6" fill="#e9f5ec" stroke="#222" stroke-width="1.2"/>
+  <text x="548" y="246" text-anchor="middle" font-size="12.5" font-weight="bold">FlowFuse Dashboard</text>
+  <text x="548" y="262" text-anchor="middle" font-size="10">di browser</text>
+  <text x="548" y="280" text-anchor="middle" font-size="10">Status, sensor, event, skor</text>
+  <text x="548" y="296" text-anchor="middle" font-size="10">Tombol zona, trip, seal, ack</text>
+
+  <!-- Probe <-> Broker -->
+  <text x="224" y="50" text-anchor="middle" font-size="9.5">event (QoS 1)</text>
+  <text x="224" y="62" text-anchor="middle" font-size="9.5">telemetri (QoS 0)</text>
+  <text x="224" y="74" text-anchor="middle" font-size="9.5">status + Last Will</text>
+  <line x1="176" y1="82" x2="288" y2="82" stroke="#222" stroke-width="1.3" marker-end="url(#ah)"/>
+  <text x="224" y="101" text-anchor="middle" font-size="9.5" font-weight="bold">Wi-Fi WPA2</text>
+  <text x="224" y="113" text-anchor="middle" font-size="9.5" font-weight="bold">MQTT 3.1.1</text>
+  <line x1="290" y1="124" x2="178" y2="124" stroke="#222" stroke-width="1.3" marker-end="url(#ah)"/>
+  <text x="224" y="139" text-anchor="middle" font-size="9.5">perintah (cmd)</text>
+
+  <!-- Broker <-> Node-RED -->
+  <text x="442" y="76" text-anchor="middle" font-size="9.5">pc/#</text>
+  <line x1="418" y1="82" x2="464" y2="82" stroke="#222" stroke-width="1.3" marker-end="url(#ah)"/>
+  <line x1="466" y1="124" x2="420" y2="124" stroke="#222" stroke-width="1.3" marker-end="url(#ah)"/>
+  <text x="442" y="139" text-anchor="middle" font-size="9.5">risk, ctx</text>
+  <text x="442" y="150" text-anchor="middle" font-size="9.5">cmd</text>
+
+  <!-- Node-RED -> Log -->
+  <polyline points="466,176 354,176 354,224" fill="none" stroke="#222" stroke-width="1.3" marker-end="url(#ah)"/>
+  <text x="410" y="170" text-anchor="middle" font-size="9.5">simpan log</text>
+
+  <!-- Node-RED <-> Dashboard -->
+  <line x1="528" y1="188" x2="528" y2="224" stroke="#222" stroke-width="1.3" marker-end="url(#ah)"/>
+  <text x="523" y="210" text-anchor="end" font-size="9.5">skor, event</text>
+  <line x1="568" y1="226" x2="568" y2="190" stroke="#222" stroke-width="1.3" marker-end="url(#ah)"/>
+  <text x="573" y="210" font-size="9.5">tombol</text>
+</svg>
+<figcaption>Gambar 1. Arsitektur sistem PhantomCassette</figcaption>
+</figure>
+<p>Probe mengirim <em>event</em> dan telemetri lewat Wi-Fi ke <em>broker</em>. Node-RED menambahkan konteks zona dan jadwal dari <em>dashboard</em>, menghitung skor per trip, lalu menampilkannya. Status <em>offline</em> datang dari <em>Last Will</em> di <em>broker</em>, bukan dari probe, sehingga probe yang mati atau dibungkus logam tetap terdeteksi.</p>
+
+<h2 id="s42" data-toc="2">4.2 Perakitan &amp; Penempatan</h2>
+<table class="keep">
+<thead><tr><th style="width:17%">Bagian</th><th style="width:50%">Isi</th><th>Letak</th></tr></thead>
+<tbody>
+<tr><td>Tutup</td><td>Magnet M1 di tutup <span class="tag">[Tidak ada di daftar]</span>; <em>reed switch</em> kaca S1 di dalam selongsong atau dudukan pada badan kotak, sejajar magnet; BH1750 (U2) menghadap celah tutup</td><td>Bagian atas maket</td></tr>
+<tr><td>Kompartemen elektronik</td><td>ESP32 (U1) di atas I/O <em>shield</em>, MPU6050 (U3) dibaut atau dilem kaku, HX711 (U4), <em>limit switch</em> S2 yang tuasnya tertekan oleh tutup kompartemen</td><td>Terpisah dari pelat timbang; kabel diberi <em>strain relief</em></td></tr>
+<tr><td>Dasar</td><td><em>Load cell</em> LC1 20 kg di antara dua pelat kaku: satu ujung dibaut ke pelat bawah dengan <em>spacer</em>, ujung lain menopang pelat atas, bagian tengah bebas melentur; pemberat di atas pelat atas. Pelat, <em>spacer</em>, dan baut belum ada di daftar tim, kecuali termasuk dalam kit</td><td>Alas kotak (menimbang isi)</td></tr>
+<tr><td>Stasiun demo</td><td>Label area: VAULT / PREPARASI / TRANSIT / ATM; zona dipilih dengan tombol di <em>dashboard</em></td><td>Di atas meja saat presentasi</td></tr>
+</tbody>
+</table>
+<p>Saat demo, maket dipindahkan antar label stasiun untuk meniru rute logistik, dan operator memilih zona yang sesuai di <em>dashboard</em>; perpindahan dan perlakuan inilah yang memicu <em>event</em>. Dimensi maket dan berat pemberat belum ditetapkan. Desain final v1 memakai <em>load cell</em> 1 kg dengan asumsi isi + pelat atas paling berat 800 g, sedangkan daftar tim memakai <em>load cell</em> 20 kg. Secara elektrik keduanya sama (4 kabel ke HX711), tetapi margin akurasi <em>load cell</em> 20 kg terhadap ambang C2 tipis (4.4), sehingga uji T4 dan T5 di minggu 2 menentukan apakah <em>load cell</em> perlu diganti 1 kg atau 5 kg. <span class="tag">[Asumsi Q5]</span></p>
+
+<h2 id="s43" data-toc="2">4.3 Logika Deteksi &amp; Risk Scoring</h2>
+<h3 id="s431" data-toc="3">4.3.1 Tabel Event (<em>Reason Code</em>)</h3>
+<div class="lv3"><p>Angka ambang di tabel adalah nilai awal di firmware; nilai akhir ditetapkan dari data uji minggu 4. Bobot C7, C8, dan C9 adalah usulan yang perlu disetujui tim. PIR HC-SR501 dari daftar tim tidak memiliki kode di tabel ini; bila tim ingin memakainya, kode dan aturannya perlu didefinisikan dahulu, misalnya memakai C6 yang masih dicadangkan. <span class="tag">[Asumsi Q12]</span></p></div>
+<table>
+<thead><tr><th style="width:6%">Kode</th><th style="width:17%">Event</th><th style="width:15%">Sumber</th><th>Aturan (nilai awal)</th><th style="width:8%">Bobot</th><th style="width:11%">Dievaluasi di</th></tr></thead>
+<tbody>
+<tr><td>C1</td><td>Tutup dibuka di luar zona yang diizinkan</td><td><em>Reed switch</em> (utama) + BH1750 (konfirmasi)</td><td>Reed terbuka stabil minimal 50 ms, atau cahaya di atas 20 lx stabil 50 ms (dianggap tertutup lagi di bawah 15 lx), saat zona bukan PREPARASI</td><td class="c">60</td><td>Probe + server</td></tr>
+<tr><td>C2</td><td>Berat isi berubah melebihi ambang</td><td><em>Load cell</em> + HX711</td><td>Selisih terhadap <em>baseline seal</em> minimal nilai terbesar dari 3% <em>baseline</em>, 5× <em>noise</em>, dan 10 g (batas 10 g usulan firmware); diukur setelah kaset diam 2 detik; di luar PREPARASI</td><td class="c">50</td><td>Probe + server</td></tr>
+<tr><td>C3</td><td>Tidak tercatat di <em>checkpoint</em> terjadwal</td><td>Jadwal di server (simulasi)</td><td>Zona berikutnya tidak tercatat sebelum <em>deadline</em> + toleransi</td><td class="c">25</td><td>Server</td></tr>
+<tr><td>C4</td><td>Bergerak pada jendela beku</td><td>MPU6050 (INT) + jadwal</td><td>Gerak (perubahan akselerasi di atas 0,10 g atau pin INT aktif) saat jendela beku aktif; <em>event</em> gerak paling sering sekali per 10 detik</td><td class="c">30</td><td>Server</td></tr>
+<tr><td>C5</td><td>Gerakan/guncangan tidak wajar berulang</td><td>MPU6050</td><td>Minimal 3 puncak ≥ 1,8 g dalam 60 detik (siap menghitung lagi di bawah 1,5 g); dihitung maksimal 2 kali per trip</td><td class="c">15</td><td>Probe</td></tr>
+<tr><td>C6</td><td>Dicadangkan</td><td>-</td><td>Menunggu definisi tim <span class="tag">[Asumsi Q6]</span></td><td class="c">-</td><td>-</td></tr>
+<tr><td>C7</td><td>Kompartemen probe dibuka (tamper)</td><td>Saklar tamper</td><td>Saklar terbuka stabil minimal 50 ms</td><td class="c">60 (usulan)</td><td>Probe</td></tr>
+<tr><td>C8</td><td>Probe <em>offline</em> tidak terjadwal</td><td><em>Last Will</em> + <em>heartbeat</em></td><td>Status <code>offline</code>, atau <em>heartbeat</em> hilang lebih dari 2× interval di luar jendela transit</td><td class="c">30 (usulan)</td><td>Server</td></tr>
+<tr><td>C9</td><td>Sensor gagal dibaca</td><td>Firmware</td><td>Pembacaan MPU6050, HX711, atau BH1750 gagal 3 kali berturut-turut</td><td class="c">30 (usulan)</td><td>Probe</td></tr>
+</tbody>
+</table>
+
+<h3 id="s432" data-toc="3">4.3.2 Formula Skor</h3>
+<div class="formula">Skor trip = min(100, Σ bobot kode unik dalam satu trip)</div>
+<div class="lv3"><ol>
+<li>Setiap kode dihitung sekali per trip, kecuali C5 yang dihitung maksimal dua kali.</li>
+<li><em>Event</em> dengan nomor urut (<code>seq</code>) yang sudah pernah diterima dibuang, sehingga pengiriman ulang tidak menggandakan skor.</li>
+<li>Skor di-<em>reset</em> saat trip baru dimulai; skor akhir dan <em>log</em> disimpan saat trip ditutup.</li>
+</ol>
+<p>Contoh: skenario 3.3.2 menghasilkan C1 + C2 + C4 = 60 + 50 + 30 = 140, dibatasi menjadi 100.</p></div>
+
+<h3 id="s433" data-toc="3">4.3.3 Tier Tindakan</h3>
+<div class="lv3"><table class="keep">
+<thead><tr><th style="width:26%">Tier</th><th style="width:22%">Skor</th><th>Indikator Dashboard</th></tr></thead>
+<tbody>
+<tr><td>Rendah</td><td>0-29</td><td>Hijau, dicatat saja</td></tr>
+<tr><td>Sedang</td><td>30-59</td><td>Kuning, perlu dicermati</td></tr>
+<tr><td>Tinggi</td><td>60-100</td><td>Merah, <em>alert</em> muncul dan harus di-<em>acknowledge</em> operator</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="s44" data-toc="2">4.4 Spesifikasi Komponen</h2>
+<p>Komponen mengikuti daftar belanja tim per 5 Desember 2026 (harga di 6.4). Spesifikasi diambil dari datasheet resmi; untuk modul tanpa datasheet pabrik dipakai dokumentasi distributor untuk komponen sejenis (Daftar Pustaka). Semua modul desain diberi daya dari rel 3V3 dan tidak ada sinyal 5 V yang masuk ke GPIO. Designator (U1, S1, dan seterusnya) sama dengan skematik, netlist, dan BOM.</p>
+<table>
+<thead><tr><th style="width:9%">Ref</th><th style="width:22%">Komponen</th><th>Spesifikasi kunci</th><th style="width:22%">Antarmuka</th></tr></thead>
+<tbody>
+<tr><td>U1</td><td>Board ESP32 DOIT, CH340, USB Type-C (daftar no. 1); diasumsikan DevKit V1 30 pin agar cocok dengan <em>shield</em> no. 2</td><td>Modul ESP32-WROOM-32 bekerja pada 3,0 sampai 3,6 V (<em>listing</em> menyebut ESP32S; cek tulisan di kaleng modul); catu harus sanggup minimal 500 mA; GPIO maksimal 3,6 V dan tidak dinyatakan toleran 5 V. Regulator <em>onboard</em> AMS1117-3.3 (dokumentasi DOIT). Semua GPIO pin map v1 (4, 13, 19, 21, 22, 25, 26, 27, 33, 34) keluar di <em>header</em> 30 pin; GPIO0, 6 sampai 11, 37, dan 38 tidak keluar dan memang tidak dipakai</td><td>USB Type-C (CH340) untuk <em>upload</em> dan daya; dipasang di I/O <em>shield</em></td></tr>
+<tr><td>-</td><td>I/O <em>expansion shield</em> ESP32 DOIT V1 30 pin (daftar no. 2)</td><td>Pada <em>shield</em> sejenis: jack DC 6,5 sampai 16 V (satu dokumentasi menyebut 12 V) ke regulator 5 V linier, rel 3,3 V dari regulator board ESP32, dan <em>jumper</em> untuk memilih 3,3 V atau 5 V pada pin V. Spesifikasi <em>shield</em> yang dibeli belum dicek <span class="tag">[Belum diverifikasi]</span></td><td>Pin V wajib di-<em>jumper</em> ke 3,3 V; hanya satu sumber daya pada satu waktu</td></tr>
+<tr><td>U2</td><td>BH1750 (modul GY-302, daftar no. 4)</td><td>VCC chip 2,4 sampai 3,6 V; 1 sampai 65.535 lx; 120 µA aktif, 0,01 µA <em>power down</em></td><td>I2C, alamat 0x23 (ADDR ke GND)</td></tr>
+<tr><td>U3</td><td>MPU6050 (daftar no. 5; <em>listing</em> menyebut "analog")</td><td>VDD chip 2,375 sampai 3,46 V; 3,9 mA (gyro + accel + DMP), 500 µA (accel saja); keluaran digital lewat I2C, bukan analog; pin INT untuk <em>motion interrupt</em>. Modul harus GY-521 8 pin dengan INT dan AD0</td><td>I2C, alamat 0x68 (AD0 ke GND); INT ke GPIO27</td></tr>
+<tr><td>U4 + LC1</td><td>Kit modul HX711 + <em>load cell</em> bar 20 kg (daftar no. 7)</td><td>HX711: ADC 24-bit, catu 2,6 sampai 5,5 V, 10 atau 80 SPS, <em>noise</em> input 50 nV rms (gain 128, 10 SPS); SCK HIGH lebih dari 60 µs = <em>power down</em> (kurang dari 1 µA). <em>Load cell</em> 20 kg sejenis: 1,0 ± 0,1 mV/V, error gabungan 0,03 sampai 0,05% FS (6 sampai 10 g), <em>drift</em> nol 0,2% FS per 10 °C (sekitar 4 g per °C), eksitasi yang dianjurkan 5 sampai 10 V, kabel merah E+, hitam E−, hijau A+, putih A−</td><td>DT ke GPIO19, SCK ke GPIO4</td></tr>
+<tr><td>S1 + M1</td><td><em>Reed switch</em> kaca 2×14 mm, NO (daftar no. 8) + magnet M1 <span class="tag">[Tidak ada di daftar]</span></td><td>Kontak NO, tertutup saat magnet dekat. Tanpa casing: badan kaca rapuh, sehingga perlu selongsong atau dudukan dan kakinya tidak ditekuk dekat badan kaca</td><td>GPIO25, <em>pull-up</em> R1 100 kΩ</td></tr>
+<tr><td>S2</td><td><em>Micro limit switch</em> roller 3 pin, 5 A 250 V (daftar no. 9)</td><td>Pin COM, NO, NC; tuas tertekan oleh tutup kompartemen. Arus kontak hanya 33 µA, jauh di bawah rating 5 A, sehingga keandalan kontak dicek di uji T3 <span class="tag">[Belum diverifikasi]</span></td><td>COM ke GND, NO ke GPIO26 dengan <em>pull-up</em> R2 100 kΩ, NC tidak dihubungkan</td></tr>
+<tr><td>D1 + R5</td><td>LED dan resistor (daftar no. 10)</td><td>Nilai tidak disebut di daftar. Desain butuh LED 3 mm, R5 330 Ω, serta R1 dan R2 100 kΩ</td><td>GPIO13</td></tr>
+<tr><td>BT1, U5, U6 (opsi B)</td><td>2 sel 18650 klaim 1.500 mAh, <em>holder</em> 2 slot + jack, modul <em>charger</em> 18650 (daftar no. 13 sampai 16); U6 AP2112K-3.3 <span class="tag">[Tidak ada di daftar]</span></td><td>Sel tanpa merek; kapasitas belum terverifikasi. TP4056 mengisi 1 sel sampai 4,2 V. AP2112K-3.3: 600 mA, <em>dropout</em> 250 mV tipikal pada 600 mA, arus diam 55 µA, VIN maksimal 6 V. Susunan <em>holder</em> dan jenis modul <em>charger</em> belum diketahui</td><td>Rute bergantung susunan <em>holder</em> (4.5, Q13)</td></tr>
+<tr><td>-</td><td>PIR HC-SR501 (daftar no. 6) <span class="tag">[Di luar desain v1]</span></td><td>Catu DC 4,5 sampai 20 V (sebagian dokumentasi: 5 sampai 20 V); keluaran TTL 3,3 V / 0 V; arus diam kurang dari 50 µA; pemanasan sekitar 1 menit (sumber lain: 2 menit) dengan keluaran bisa berdenyut 0 sampai 3 kali; waktu tunda dapat diatur sampai sekitar 5 menit; jangkauan sampai 7 m, sudut 110 sampai 120°. Mendeteksi gerakan sumber panas seperti tubuh orang</td><td>Belum punya pin. Kandidat: OUT ke GPIO35, VCC ke VIN 5 V (Q12)</td></tr>
+<tr><td>-</td><td>TIP122, transistor Darlington NPN (daftar no. 12) <span class="tag">[Di luar desain v1]</span></td><td>VCEO 100 V, IC 5 A kontinu; hFE minimal 1000 (IC 0,5 A dan 3 A); VCE(sat) maksimal 2,0 V pada 3 A dan 4,0 V pada 5 A; VBE(on) maksimal 2,5 V</td><td>Tidak dihubungkan; tidak ada beban yang perlu disaklar (Q14)</td></tr>
+<tr><td>-</td><td>Modul LDR (daftar no. 3) <span class="tag">[Di luar desain v1]</span></td><td>Fungsinya sama dengan BH1750 (E22); di simulasi Wokwi menjadi pengganti BH1750. Jumlah pin (AO dan DO, atau DO saja) belum dicek</td><td>Bila dipasang: VCC 3V3, AO ke GPIO34, DO tidak dihubungkan; butuh perubahan firmware (Q16)</td></tr>
+</tbody>
+</table>
+<p class="note">Isi modul GY-302 dan GY-521 (regulator <em>onboard</em>, nilai <em>pull-up</em> I2C, nilai bawaan ADDR/AD0) tidak tercantum di dokumen resmi yang dapat diakses, sehingga ADDR dan AD0 dihubungkan ke GND secara eksplisit. Spesifikasi board DOIT, <em>shield</em>, HC-SR501, dan <em>load cell</em> 20 kg berasal dari dokumentasi komponen sejenis, bukan dari <em>listing</em> yang dibeli tim. <span class="tag">[Belum diverifikasi]</span></p>
+<div class="tcap">Dampak load cell 20 kg terhadap ambang C2</div>
+<table class="keep">
+<thead><tr><th style="width:36%">Besaran</th><th style="width:27%">Nilai</th><th>Keterangan</th></tr></thead>
+<tbody>
+<tr><td>Ambang C2 untuk isi 800 g sampai 1 kg</td><td>24 sampai 30 g</td><td>3% dari <em>baseline</em> (4.3.1); target T4 dan T5 kurang dari sepertiganya, yaitu 8 sampai 10 g</td></tr>
+<tr><td>Error gabungan <em>load cell</em> 20 kg</td><td>6 sampai 10 g</td><td>0,03 sampai 0,05% dari 20 kg</td></tr>
+<tr><td><em>Drift</em> nol karena suhu</td><td>Sekitar 4 g per °C</td><td>0,2% dari 20 kg per 10 °C</td></tr>
+<tr><td>Sinyal pada eksitasi sekitar 3,2 V</td><td>Sekitar 0,16 µV per gram</td><td>1 mV/V × 3,2 V = 3,2 mV pada 20 kg; eksitasi nyata diukur (A.7)</td></tr>
+<tr><td><em>Noise</em> HX711 setara berat</td><td>Sekitar 0,3 g rms (10 SPS) atau 0,6 g rms (80 SPS)</td><td>50 nV dan 90 nV rms dibagi 0,16 µV per gram</td></tr>
+</tbody>
+</table>
+<p>Kesimpulannya, resolusi bukan masalah, tetapi error dan <em>drift</em> <em>load cell</em> 20 kg berada di sekitar batas target T4 dan T5. Bila uji tersebut gagal, <em>load cell</em> diganti 1 kg atau 5 kg; dengan rating mV/V dan % FS yang sama, sinyal per gram menjadi 20 atau 4 kali lebih besar dan error dalam gram ikut mengecil. <span class="tag">[Asumsi Q5]</span></p>
+
+<h2 id="s45" data-toc="2">4.5 Sistem Daya</h2>
+<p>Daya dibagi menjadi dua opsi, dan hanya satu sumber yang boleh terhubung pada satu waktu. Panduan Espressif untuk ESP32-DevKitC menyebut jalur USB, pin 5V, dan pin 3V3 saling eksklusif. Board DOIT tidak memiliki panduan resmi, dan dokumentasi <em>shield</em> sejenis juga meminta satu input daya pada satu waktu, sehingga aturan yang sama dipakai.</p>
+<ol>
+<li><b>Opsi A, MVP (default).</b> USB 5 V dari laptop atau <em>power bank</em> masuk ke port USB Type-C U1. Regulator <em>onboard</em> board (AMS1117-3.3) membuat rel 3V3 untuk ESP32 dan semua modul. Sel 18650, <em>holder</em>, dan modul <em>charger</em> dari daftar tim belum dihubungkan ke probe sampai Q13 dijawab. <span class="tag">[Asumsi Q2, Q13]</span></li>
+<li><b>Opsi B, paket baterai (opsional, minggu 6).</b> Ada dua rute untuk sel di daftar tim, bergantung susunan <em>holder</em> 2 slot. Keduanya belum dapat dirakit hanya dari daftar tim (tabel di bawah).</li>
+<li><b>Pin VIN (5 V) U1 hanya untuk PIR.</b> Semua modul desain, termasuk HX711, mendapat 3V3, dan pin V <em>shield</em> di-<em>jumper</em> ke 3,3 V. Pin VIN hanya dipakai untuk VCC PIR bila Q12 disetujui. Dokumentasi DOIT menyebut VIN sebagai input 5 V tanpa menyebut dioda pemisah dari jalur USB, sehingga VIN tidak boleh dicatu dari luar saat USB terpasang. <span class="tag">[Belum diverifikasi]</span></li>
+</ol>
+<div class="tcap">Rute paket baterai untuk komponen di daftar tim</div>
+<table>
+<thead><tr><th style="width:19%">Aspek</th><th style="width:40%">Rute 1: 1 sel atau 2 sel paralel (desain v1)</th><th>Rute 2: 2 sel seri lewat jack DC <em>shield</em></th></tr></thead>
+<tbody>
+<tr><td>Tegangan pack</td><td>3,0 sampai 4,2 V</td><td>6,0 sampai 8,4 V</td></tr>
+<tr><td>Pengisian</td><td>Modul TP4056 + DW01 berproteksi (4,2 V); 2 sel paralel harus bertipe dan bertegangan sama</td><td>Butuh <em>charger</em> 2 sel (8,4 V) + BMS 2S. TP4056 tidak dapat mengisi 2 sel seri; tanpa <em>charger</em> 2S, sel harus dilepas dan diisi satu per satu</td></tr>
+<tr><td>Jalur ke ESP32</td><td>OUT+ U5 → SW1 → U6 AP2112K-3.3 → pin 3V3 U1. Cara ini didukung panduan DevKitC; untuk board DOIT belum terverifikasi</td><td>Jack DC <em>shield</em> → regulator 5 V <em>shield</em> → VIN → AMS1117 board → 3V3. Di bawah sekitar 6,5 V (sekitar 3,25 V per sel) regulator <em>shield</em> dapat keluar dari regulasi</td></tr>
+<tr><td>Belum ada di daftar</td><td>U6, SW1, C104 sampai C107; modul <em>charger</em> harus versi berproteksi (terminal OUT+ dan OUT− terpisah)</td><td><em>Charger</em> 2S + BMS 2S, saklar, R4 33 kΩ; rentang input jack DC <em>shield</em> yang dibeli harus dicek</td></tr>
+<tr><td>Pembagi ke GPIO33</td><td>R3 = R4 = 100 kΩ: 4,2 V menjadi 2,1 V; faktor firmware ×2 (sudah ada)</td><td>100 kΩ + 100 kΩ akan memberi 4,2 V ke GPIO33, di atas batas 3,6 V. Pakai R3 100 kΩ + R4 33 kΩ: 8,4 V menjadi 2,08 V; faktor firmware ×4,03 (perlu diubah)</td></tr>
+<tr><td>Batas arus rata-rata 72 jam</td><td>2 × 1.500 mAh = 3.000 mAh: sekitar 41,7 mA</td><td>1.500 mAh: sekitar 20,8 mA (regulator linier meneruskan arus beban yang sama)</td></tr>
+<tr><td>PIR (butuh minimal 4,5 V)</td><td>Tidak ada rel 5 V, sehingga PIR tidak dapat dipakai</td><td>Ada rel 5 V dari regulator <em>shield</em></td></tr>
+<tr><td>Proteksi sel kosong</td><td>DW01 di modul TP4056 berproteksi</td><td>Hanya bila BMS 2S dipasang; firmware belum memiliki <em>cutoff</em> tegangan rendah (E21)</td></tr>
+<tr><td>Saat USB dicolok</td><td>SW1 <em>off</em></td><td>Cabut jack baterai, karena keluaran 5 V <em>shield</em> dan jalur USB bertemu di VIN</td></tr>
+</tbody>
+</table>
+<p class="note">Angka 72 jam memakai kapasitas klaim "1500 mAh" dari <em>listing</em> sel tanpa merek dan belum memperhitungkan rugi-rugi; kapasitas nyata harus diukur (A.7). Rute 2 belum pernah diverifikasi pada <em>shield</em> yang dibeli. <span class="tag">[Belum diverifikasi]</span></p>
+<p>Regulator AMS1117 dan HT7333 pada diagram awal tidak dipakai sebagai regulator baterai 1 sel. AMS1117 memiliki <em>dropout</em> 1,1 V tipikal (1,3 V maksimal) pada 800 mA dan akurasi 3,3 V-nya hanya dijamin untuk VIN 4,75 sampai 12 V, sehingga tidak cocok untuk sel Li-ion yang bertegangan 3,0 sampai 4,2 V. HT7333 hanya dijamin 250 mA, di bawah rekomendasi catu ESP32 minimal 500 mA. AMS1117-3.3 di board DOIT dicatu dari jalur 5 V (USB atau VIN), bukan langsung dari sel.</p>
+<div class="tcap">Anggaran arus per komponen</div>
+<table>
+<thead><tr><th style="width:22%">Komponen</th><th>Arus aktif</th><th style="width:30%">Arus saat tidur (mode Armed)</th><th style="width:15%">Sumber angka</th></tr></thead>
+<tbody>
+<tr><td>ESP32 (chip)</td><td>20 sampai 68 mA (<em>modem-sleep</em>); catu harus sanggup minimal 500 mA untuk puncak Wi-Fi</td><td>10 µA (<em>deep sleep</em>, RTC timer + memori)</td><td>Datasheet ESP32</td></tr>
+<tr><td>U3 MPU6050</td><td>3,9 mA (gyro + accel + DMP); 500 µA (accel saja)</td><td>500 µA (accel tetap aktif, gyro <em>standby</em>)</td><td>Datasheet MPU-6050</td></tr>
+<tr><td>U4 HX711 + eksitasi LC1</td><td>Kurang dari 1,5 mA + arus eksitasi</td><td>Kurang dari 1 µA; eksitasi ikut mati</td><td>Datasheet HX711</td></tr>
+<tr><td>U2 BH1750</td><td>120 µA</td><td>0,01 µA</td><td>Datasheet BH1750</td></tr>
+<tr><td><em>Pull-up</em> R1, R2</td><td>33 µA per saklar yang tertutup</td><td>Sama</td><td>3,3 V / 100 kΩ</td></tr>
+<tr><td>Pembagi R3, R4 (opsi B)</td><td>21 µA pada 4,2 V (rute 1); 63 µA pada 8,4 V (rute 2, 100 kΩ + 33 kΩ)</td><td>Sama</td><td>V / (R3 + R4)</td></tr>
+<tr><td>U6 AP2112K + proteksi U5 (rute 1)</td><td>55 µA + sekitar 3 µA</td><td>Sama</td><td>Datasheet AP2112, DW01</td></tr>
+<tr><td>PIR HC-SR501 (bila Q12 disetujui)</td><td>Tidak dicantumkan; arus diam kurang dari 50 µA</td><td>Kurang dari 50 µA</td><td>Dokumentasi HC-SR501</td></tr>
+<tr><td>Board DOIT (regulator, CH340, LED <em>power</em>) dan <em>shield</em></td><td>Belum diketahui</td><td>Belum diketahui</td><td>Diukur di uji T14</td></tr>
+</tbody>
+</table>
+<p>Arus rata-rata maksimum untuk 72 jam kira-kira sama dengan kapasitas nyata baterai dibagi 72 jam. Dengan sel di daftar tim (klaim 1.500 mAh per sel), batasnya sekitar 41,7 mA untuk rute 1 dan 20,8 mA untuk rute 2 sebelum rugi-rugi. Mode Live dengan Wi-Fi aktif sudah memakai 20 sampai 68 mA untuk chip ESP32 saja, sehingga target 72 jam hanya realistis di mode Armed. Konsumsi board DOIT dan arus nyata kedua mode belum diukur <span class="tag">[Belum diverifikasi]</span>. Firmware belum memiliki <em>cutoff</em> tegangan rendah; fitur ini ditambahkan bila opsi B dipakai.</p>
+
+<h2 id="s46" data-toc="2">4.6 Komunikasi Data (MQTT)</h2>
+<p>Probe memakai MQTT 3.1.1 lewat Wi-Fi WPA2-Personal ke Mosquitto di laptop tim, melalui <em>hotspot</em> atau <em>router</em> khusus demo dengan IP <em>broker</em> tetap <span class="tag">[Asumsi Q8]</span>. Semua topik memakai awalan <code>pc/</code> dan ID perangkat (contoh <code>probe01</code>).</p>
+<table>
+<thead><tr><th style="width:22%">Topik</th><th style="width:17%">Arah</th><th style="width:17%">QoS / retain</th><th>Isi</th></tr></thead>
+<tbody>
+<tr><td><code>pc/{id}/status</code></td><td>Probe ke <em>broker</em></td><td>QoS 1, <em>retained</em>; juga <em>Last Will</em></td><td><code>online</code> saat tersambung, <code>sleeping</code> sebelum tidur; <em>broker</em> mengirim <code>offline</code> bila koneksi putus tidak normal</td></tr>
+<tr><td><code>pc/{id}/telemetry</code></td><td>Probe ke server</td><td>QoS 0</td><td>seq, lux, g, ax, ay, az, lid, reed, tamper, bat (mV), rssi, up, mode, sealed. Tiap 2 detik di Live, sekali per bangun di Armed</td></tr>
+<tr><td><code>pc/{id}/event</code></td><td>Probe ke server</td><td>QoS 1</td><td>seq, type, value, <em>field</em> tambahan per tipe, up</td></tr>
+<tr><td><code>pc/{id}/cmd</code></td><td>Server ke probe</td><td>QoS 1</td><td>Hanya <code>tare</code>, <code>seal</code>, <code>mode live</code>, <code>mode armed</code>, <code>reboot</code>; perintah lain ditolak</td></tr>
+<tr><td><code>pc/ctx/zone</code></td><td><em>Dashboard</em> ke semua</td><td>QoS 1, <em>retained</em></td><td>VAULT, PREPARASI, TRANSIT, atau ATM. Probe membacanya hanya untuk pratinjau skor di simulasi</td></tr>
+<tr><td><code>pc/ctx/freeze</code></td><td><em>Dashboard</em> ke server</td><td>QoS 1, <em>retained</em></td><td>true atau false (jendela beku). Probe membacanya hanya untuk pratinjau skor di simulasi</td></tr>
+<tr><td><code>pc/{id}/risk</code></td><td>Server ke <em>dashboard</em></td><td>QoS 1, <em>retained</em></td><td>Skor, tier, dan daftar <em>reason code</em></td></tr>
+</tbody>
+</table>
+<ol>
+<li><b><em>Last Will</em> dan status.</b> <em>Last Will</em> <code>pc/probe01/status</code> = <code>offline</code> (QoS 1, <em>retained</em>) dengan <em>keepalive</em> 30 detik. Status <code>sleeping</code> dikirim sebelum tidur, sehingga server dapat membedakan probe yang tidur dan probe yang hilang.</li>
+<li><b>Pengiriman andal.</b> <em>Event</em> dikirim satu per satu dengan QoS 1; tanpa PUBACK dalam 10 detik, <em>event</em> dikirim ulang dengan <code>seq</code> yang sama. Sesi MQTT persisten, sehingga perintah QoS 1 yang dikirim saat probe tidur ditahan <em>broker</em> sampai probe bangun.</li>
+<li><b>Antrean.</b> Antrean 32 <em>event</em> disimpan di memori RTC: bertahan selama <em>deep sleep</em>, hilang saat <em>reset</em> atau daya putus. Bila penuh, <em>event</em> terlama dibuang. Nomor urut disimpan di NVS sehingga tidak mengulang setelah <em>reset</em>.</li>
+</ol>
+<div class="tcap">Isi payload event</div>
+<table class="keep">
+<thead><tr><th style="width:26%">Tipe</th><th style="width:28%"><code>value</code></th><th>Field tambahan</th></tr></thead>
+<tbody>
+<tr><td>LID_OPEN, LID_CLOSE</td><td>1 dibuka, 0 ditutup</td><td><code>reed</code> (0/1), <code>lux</code> (dibulatkan), <code>src</code> (<code>reed</code> atau <code>lux</code>)</td></tr>
+<tr><td>WEIGHT_DELTA</td><td>Selisih gram terhadap <em>baseline</em></td><td><code>g</code> (berat sekarang), <code>base</code> (<em>baseline</em>)</td></tr>
+<tr><td>MOTION</td><td>Perubahan vektor akselerasi (mg)</td><td><code>int</code> (1 bila dari pin INT)</td></tr>
+<tr><td>SHOCK</td><td>Jumlah puncak (3)</td><td><code>peak_mg</code> (puncak terbesar)</td></tr>
+<tr><td>TAMPER</td><td>1 dibuka, 0 ditutup</td><td>-</td></tr>
+<tr><td>SENSOR_FAIL</td><td>Jumlah kegagalan berturut-turut</td><td><code>sensor</code> (<code>mpu6050</code>, <code>hx711</code>, atau <code>lux</code>)</td></tr>
+</tbody>
+</table>
+<p class="ni" style="margin-left:0.7cm">Contoh <em>event</em>: <code>{"seq":1,"type":"LID_OPEN","value":1,"reed":1,"lux":2,"src":"reed","up":3}</code>. <em>Field</em> <code>src</code> menunjukkan sensor yang mendeteksi tutup terbuka. Karena <em>reed switch</em> bisa dikelabui magnet dari luar sementara BH1750 tetap melihat cahaya, deteksi ganda ini menjadi fitur anti-<em>spoof</em> yang dapat ditunjukkan saat demo.</p>
+
+<h2 id="s47" data-toc="2">4.7 Firmware Probe</h2>
+<p>Draf firmware sim-v1.0 (<code>sketch.ino</code>, 1.236 baris) sudah ditulis untuk Arduino-ESP32. Satu file dipakai untuk simulasi Wokwi dan alat fisik; perbedaannya diatur saklar kompilasi <code>SIMULASI_WOKWI</code>. Firmware terkompilasi dan ter-<em>link</em> dengan <em>toolchain</em> resmi Espressif pada core 2.0.17, 3.3.13, dan 4.0.0 (15 <em>build</em>, ukuran program 70 sampai 87% partisi bawaan), dan logikanya lulus 126 pemeriksaan per core di PC dengan sensor dan <em>broker</em> tiruan. Firmware belum pernah dijalankan di ESP32 fisik maupun di situs Wokwi.</p>
+<div class="tcap">Mode operasi</div>
+<table class="keep">
+<thead><tr><th style="width:19%">Mode</th><th>Perilaku</th></tr></thead>
+<tbody>
+<tr><td>Live (demo)</td><td>Wi-Fi tersambung terus, telemetri tiap 2 detik, <em>event</em> dikirim saat terjadi. LED <em>debug</em> menyala selama tutup terbuka dan berkedip saat ada <em>event</em>.</td></tr>
+<tr><td>Armed (hemat daya)</td><td><em>Deep sleep</em>; bangun karena <em>reed</em>, tamper, atau INT MPU6050 (ext1 ANY_HIGH pada GPIO25/26/27) atau timer 300 detik. Selama tidur HX711 dan BH1750 <em>power down</em>, sedangkan akselerometer MPU6050 tetap aktif (gyro <em>standby</em>). Sebelum tidur probe mengirim <code>sleeping</code>, menghentikan MQTT, dan mematikan Wi-Fi sesuai ketentuan ESP-IDF. LED selalu mati.</td></tr>
+</tbody>
+</table>
+<div class="tcap">Perangkat lunak probe</div>
+<table class="keep">
+<thead><tr><th style="width:24%">Bagian</th><th>Pilihan</th></tr></thead>
+<tbody>
+<tr><td>IDE dan core</td><td>Arduino IDE 2 atau PlatformIO; core Arduino-ESP32 3.3.x (rekomendasi), board ESP32 Dev Module (juga dipakai untuk board DOIT DevKit V1), partisi bawaan</td></tr>
+<tr><td>Library</td><td>Hanya "HX711 Arduino Library" (bogde) versi 0.7.5. MPU6050 dan BH1750 diakses langsung lewat register I2C pada 400 kHz</td></tr>
+<tr><td>MQTT</td><td>esp-mqtt bawaan core (QoS 1, <em>Last Will</em>, sesi persisten). PubSubClient tidak dipakai karena hanya dapat <em>publish</em> QoS 0 dan tidak lagi di-<em>maintain</em></td></tr>
+<tr><td>Penyimpanan</td><td>Preferences (NVS): <em>tare</em>, faktor kalibrasi, status <em>seal</em> beserta <em>baseline</em> dan <em>noise</em>, mode, nomor urut</td></tr>
+<tr><td>Payload</td><td>Disusun dengan <code>snprintf</code>, tanpa library JSON</td></tr>
+<tr><td>Kredensial</td><td>File <code>secrets.h</code> (Wi-Fi, URI <em>broker</em>, akun MQTT), tidak ikut di-<em>commit</em></td></tr>
+</tbody>
+</table>
+<div class="tcap">Nilai awal ambang</div>
+<table>
+<thead><tr><th style="width:37%">Konstanta</th><th style="width:22%">Nilai awal</th><th>Arti</th></tr></thead>
+<tbody>
+<tr><td><code>DEBOUNCE_MS</code></td><td>50 ms</td><td>C1 dan C7: stabil minimal 50 ms</td></tr>
+<tr><td><code>LUX_OPEN_LX</code>, <code>LUX_HYST_LX</code></td><td>20 lx, 5 lx</td><td>Konfirmasi tutup terbuka; tertutup lagi di bawah 15 lx</td></tr>
+<tr><td><code>C2_PERSEN</code>, <code>C2_KALI_NOISE</code>, <code>C2_MIN_GRAM</code></td><td>3%, 5×, 10 g</td><td>Ambang C2 = nilai terbesar dari ketiganya; batas 10 g adalah usulan firmware</td></tr>
+<tr><td><code>DIAM_MS</code></td><td>2.000 ms</td><td>C2 diukur setelah tidak ada gerakan dan berat stabil 2 detik</td></tr>
+<tr><td><code>GERAK_G</code>, <code>JEDA_EVENT_GERAK_MS</code></td><td>0,10 g, 10.000 ms</td><td>Ambang gerak; MOTION paling sering sekali per 10 detik</td></tr>
+<tr><td><code>GUNCANG_G</code>, <code>GUNCANG_REARM_G</code></td><td>1,8 g, 1,5 g</td><td>Puncak guncangan dan batas siap menghitung lagi</td></tr>
+<tr><td><code>GUNCANG_JENDELA_MS</code>, <code>GUNCANG_N</code></td><td>60 detik, 3</td><td>C5: 3 puncak dalam 60 detik</td></tr>
+<tr><td><code>GAGAL_N</code></td><td>3</td><td>C9: 3 kegagalan berturut-turut (HX711: 400 ms tanpa data = 1 kegagalan)</td></tr>
+<tr><td><code>TELEMETRI_MS</code>, <code>HEARTBEAT_S</code></td><td>2.000 ms, 300 detik</td><td>Telemetri mode Live; timer bangun mode Armed</td></tr>
+<tr><td><code>MPU_MOT_THR</code>, MOT_DUR</td><td>20, 1</td><td>Ambang <em>motion interrupt</em>; satuan MOT_THR <span class="tag">[Belum diverifikasi]</span></td></tr>
+<tr><td><code>MPU_ACCEL_FS</code></td><td>±8 g (alat fisik)</td><td>Rentang akselerometer (±2 g di simulasi)</td></tr>
+<tr><td>Faktor kalibrasi HX711</td><td>0 (alat fisik)</td><td>Wajib kalibrasi dengan perintah <code>cal &lt;gram&gt;</code></td></tr>
+</tbody>
+</table>
+<p>Perintah lewat MQTT (<code>pc/probe01/cmd</code>) dibatasi pada <code>tare</code>, <code>seal</code>, <code>mode live</code>, <code>mode armed</code>, dan <code>reboot</code>. Lewat Serial Monitor tersedia juga <code>help</code>, <code>status</code>, <code>cal &lt;gram&gt;</code>, dan perintah khusus simulasi. Perintah <code>seal</code> ditolak bila tutup terbuka atau timbangan belum dikalibrasi, dan <code>tare</code> menghapus <em>seal</em>.</p>
+<p>Batasan yang sudah diketahui: tutup yang dibuka lalu ditutup lebih cepat dari waktu <em>boot</em> setelah bangun bisa tidak menjadi <em>event</em> (waktu <em>boot</em> belum diukur); antrean hilang bila <em>reset</em> atau daya putus; suhu internal MPU6050 belum masuk telemetri. Pada <em>build</em> USB tanpa paket baterai, nilai <code>bat</code> tidak bermakna; saklar <code>HAS_BATTERY_SENSE</code> dapat diset 0 sehingga <code>bat</code> dikirim 0.</p>
+<div class="tcap">Dampak daftar komponen tim terhadap firmware</div>
+<table class="keep">
+<thead><tr><th style="width:30%">Komponen</th><th>Dampak ke firmware sim-v1.0</th></tr></thead>
+<tbody>
+<tr><td>Board DOIT DevKit V1 30 pin</td><td>Tidak ada perubahan. Nomor GPIO sama dan setelan board ESP32 Dev Module tetap dipakai. Laptop mungkin perlu <em>driver</em> USB-serial CH340 bila port tidak muncul.</td></tr>
+<tr><td><em>Load cell</em> 20 kg, <em>reed</em> kaca, <em>limit switch</em></td><td>Tidak ada perubahan kode. Faktor kalibrasi HX711 ditetapkan dengan <code>cal &lt;gram&gt;</code>; logika S2 sama (tertekan = LOW).</td></tr>
+<tr><td>Tanpa paket baterai (opsi A)</td><td><code>HAS_BATTERY_SENSE</code> diset 0 sehingga <code>bat</code> dikirim 0.</td></tr>
+<tr><td>PIR HC-SR501 (bila Q12 disetujui)</td><td>Perlu ditambah: input GPIO35, keluaran diabaikan selama pemanasan 1 sampai 2 menit, kode <em>event</em> baru, dan aturan server. GPIO35 dapat ditambahkan ke <em>wake</em> ext1 (RTC_GPIO5), tetapi setiap orang yang lewat akan membangunkan probe, dan selama keluaran PIR masih HIGH probe langsung bangun lagi.</td></tr>
+<tr><td>Baterai rute 2 (2 sel seri)</td><td>Faktor pembagi diubah dari ×2 menjadi ×4,03 (R3 100 kΩ, R4 33 kΩ) dan <em>cutoff</em> tegangan rendah ditambahkan (E21).</td></tr>
+<tr><td>Modul LDR fisik (bila Q16 disetujui)</td><td>Pembacaan LDR di GPIO34 saat ini hanya aktif bila <code>SIMULASI_WOKWI</code> = 1; jalur untuk alat fisik perlu dibuat.</td></tr>
+<tr><td>TIP122</td><td>Tidak ada; komponen tidak dihubungkan.</td></tr>
+</tbody>
+</table>
+
+<!-- ============================== BAB V ============================== -->
+<h1 class="bab" id="bab5" data-toc-bab="BAB V" data-toc-title="DASHBOARD &amp; MONITORING">BAB V <br>DASHBOARD &amp; MONITORING</h1>
+
+<h2 id="s51" data-toc="2">5.1 Pilihan Teknologi</h2>
+<p class="ni" style="margin-left:0.7cm">Sistem monitoring memakai perangkat lunak gratis yang berjalan di laptop tim <span class="tag">[Asumsi Q3]</span>:</p>
+<ol>
+<li>Mosquitto 2.x sebagai <em>broker</em> MQTT, dengan <em>listener</em> 1883, autentikasi <em>username</em>/<em>password</em>, dan ACL per perangkat.</li>
+<li>Node-RED sebagai server aturan: konteks zona dan jendela beku, <em>state machine</em> trip, skor, dan <em>log</em> (SQLite atau CSV).</li>
+<li>FlowFuse Dashboard (<code>@flowfuse/node-red-dashboard</code>) sebagai tampilan web. Node-RED Dashboard 1.0 tidak dipakai karena sudah dinyatakan <em>deprecated</em>.</li>
+</ol>
+<p>Web server langsung di ESP32 (ESPAsyncWebServer) pada proposal awal tidak dipakai sebagai <em>dashboard</em> utama. Probe yang mati tidak bisa melaporkan dirinya <em>offline</em>, ESP32 tidak menyimpan <em>log</em> historis, dan Wi-Fi harus selalu aktif sehingga <em>deep sleep</em> tidak dapat dipakai. Bila dosen mewajibkan halaman web di ESP32, halaman itu hanya menjadi halaman <em>debug</em> lokal. <span class="tag">[Asumsi Q3]</span></p>
+
+<h2 id="s52" data-toc="2">5.2 Tampilan Dashboard</h2>
+<ol>
+<li>Status probe: <em>online</em>, <em>sleeping</em>, atau <em>offline</em> (dari <em>Last Will</em>), kekuatan sinyal (RSSI), <em>uptime</em>, dan tegangan baterai bila opsi B dipakai.</li>
+<li>Pembacaan sensor <em>real-time</em>: cahaya, berat, akselerasi, status tutup, dan status tamper.</li>
+<li>Tombol kendali: pilihan zona (VAULT, PREPARASI, TRANSIT, ATM), Mulai trip, Seal, Tare, jendela beku (<em>on</em>/<em>off</em>), Tutup trip, dan <em>Acknowledge</em>.</li>
+<li>Daftar <em>event</em> + <em>reason code</em> + skor + waktu.</li>
+<li>Indikator tier (hijau/kuning/merah) dan skor trip yang sedang berjalan.</li>
+<li><em>Log</em> historis per trip untuk kronologi demo.</li>
+</ol>
+
+<h2 id="s53" data-toc="2">5.3 Alur Data di Server</h2>
+<ol>
+<li>Node-RED berlangganan <code>pc/#</code> dan membaca <em>field</em> payload sesuai 4.6.</li>
+<li><em>Event</em> dengan <code>seq</code> yang sudah diterima dibuang.</li>
+<li>Konteks zona dan jendela beku diambil dari topik <em>retained</em> <code>pc/ctx/zone</code> dan <code>pc/ctx/freeze</code>.</li>
+<li><em>State machine</em> trip (Mulai trip, Seal, Tutup trip) menerapkan aturan per zona di 3.2.</li>
+<li>Server membuat <em>event</em> sendiri: C3 (<em>deadline checkpoint</em> terlewat) dan C8 (status <code>offline</code> atau <em>heartbeat</em> hilang di luar jendela transit). Aturan waktu memakai jam server karena ESP32 tidak memiliki RTC berbaterai; probe hanya mengirim <code>seq</code> dan <em>uptime</em> (<code>up</code>).</li>
+<li>Skor dan tier dihitung, dikirim ke <code>pc/{id}/risk</code> (<em>retained</em>), lalu dicatat di <em>log</em>.</li>
+<li>Perintah ke probe (<code>tare</code>, <code>seal</code>, <code>mode</code>) dikirim lewat <code>pc/{id}/cmd</code>.</li>
+</ol>
+<p>Flow Node-RED dan <em>dashboard</em> belum dibuat. Spesifikasi topik, payload, dan aturan skor di dokumen ini sudah cukup untuk mulai membangunnya pada minggu 4 dan 5.</p>
+
+<h2 id="s54" data-toc="2">5.4 Keamanan Broker</h2>
+<p>Mosquitto 2.x tanpa <em>listener</em> hanya menerima koneksi dari <em>localhost</em>, dan bila <em>listener</em> dikonfigurasi, klien anonim ditolak kecuali <code>allow_anonymous</code> diaktifkan. Konfigurasi minimal yang dipakai:</p>
+<pre># mosquitto.conf
+listener 1883
+allow_anonymous false
+password_file passwd
+acl_file acl
+
+# acl
+user probe01
+topic write pc/probe01/#
+topic read pc/probe01/cmd
+topic read pc/ctx/#
+
+user nodered
+topic readwrite pc/#</pre>
+<p>File <em>password</em> dibuat dengan <code>mosquitto_passwd -c passwd probe01</code>, lalu <em>user</em> <code>nodered</code> ditambahkan tanpa opsi <code>-c</code>. Port 1883 dibuka di <em>firewall</em> laptop. MQTT over TLS (port 8883) serta HMAC pada <em>event</em> menjadi peningkatan setelah MVP stabil. Uji T16 memastikan klien tanpa <em>password</em> atau dengan <em>user</em> lain ditolak <em>broker</em>.</p>
+
+<!-- ============================== BAB VI ============================== -->
+<h1 class="bab" id="bab6" data-toc-bab="BAB VI" data-toc-title="RENCANA PENGERJAAN">BAB VI <br>RENCANA PENGERJAAN</h1>
+
+<h2 id="s61" data-toc="2">6.1 <em>Timeline</em></h2>
+<p>Daftar belanja tim memuat jasa perakitan hardware, sehingga jadwal di bawah mengasumsikan jasa tersebut merakit probe sesuai pin map final v1, sedangkan firmware, server, dan <em>dashboard</em> dikerjakan tim <span class="tag">[Asumsi Q11]</span>. Draf firmware dan paket simulasi Wokwi sudah tersedia, sehingga minggu 3 dan 4 difokuskan pada pengujian dan penyetelan ambang, dan waktu sisanya dipakai untuk server Node-RED dan <em>dashboard</em>. Minggu 7 menyediakan <em>buffer</em> perbaikan. Lama pengerjaan jasa perakitan belum diketahui; bila lebih dari satu minggu, minggu 2 bergeser dan <em>buffer</em> minggu 7 terpakai.</p>
+<table>
+<thead><tr><th style="width:9%">Pekan</th><th>Aktivitas</th><th style="width:33%">Output / kriteria lulus</th></tr></thead>
+<tbody>
+<tr><td class="c">1</td><td>Menjawab Q1 sampai Q16; melengkapi komponen yang belum ada di daftar (6.4); menyerahkan komponen, pin map (A.1), skematik (A.2), dan netlist (A.3) ke jasa perakitan; memasang Arduino IDE 2 + core 3.3.x + library HX711 0.7.5; menyiapkan Mosquitto + Node-RED; menjalankan simulasi Wokwi</td><td>Komponen lengkap dan diserahkan; laptop bisa <em>publish</em> dan <em>subscribe</em> ke <em>broker</em>; skenario Wokwi A dan B berjalan</td></tr>
+<tr><td class="c">2</td><td>Terima hasil rakitan; uji pra-daya T0; uji tiap sensor satu per satu; <em>upload</em> firmware dengan <code>SIMULASI_WOKWI</code> 0; kalibrasi HX711 (<code>tare</code>, <code>cal</code>); putuskan <em>load cell</em> 20 kg dipertahankan atau diganti dari hasil T4 dan T5</td><td>Uji T0 sampai T7 lulus (uji penerimaan hasil rakitan)</td></tr>
+<tr><td class="c">3</td><td>Sambungkan firmware ke Mosquitto (<code>secrets.h</code>); cek status, telemetri, dan <em>event</em>; ukur arus mode Live</td><td>Uji T8, T9, dan T14 (Live) lulus di sisi probe</td></tr>
+<tr><td class="c">4</td><td>Flow Node-RED: zona, <em>seal</em>, jendela beku, <em>checkpoint</em>, skor per trip, buang duplikat; setel ambang firmware dari data uji</td><td>Uji T9 sampai T12 lulus 5 kali berturut-turut</td></tr>
+<tr><td class="c">5</td><td>Bangun FlowFuse Dashboard: status, sensor, tombol zona/trip/<em>seal</em>/<em>freeze</em>, tabel <em>event</em>, skor, <em>log</em>, <em>acknowledge</em></td><td>Uji T13 lulus</td></tr>
+<tr><td class="c">6</td><td>Rakit maket kaset dan pelat <em>load cell</em>, kalibrasi ulang; opsional paket baterai sesuai rute yang dipilih di Q13 + mode Armed</td><td>Uji T4, T5, T12 diulang di maket; T14 (Armed) bila dipakai</td></tr>
+<tr><td class="c">7</td><td><em>Tuning</em> ambang, <em>soak test</em>, uji keamanan, dokumentasi, latihan presentasi, <em>buffer</em> perbaikan</td><td>Uji T15 dan T16 lulus; demo lancar 3 kali berturut-turut; laporan akhir siap</td></tr>
+</tbody>
+</table>
+
+<h2 id="s62" data-toc="2">6.2 Pembagian Tugas Tim</h2>
+<p>Pembagian nama belum diputuskan <span class="tag">[Asumsi Q10]</span>. Usulan peran untuk empat anggota tim (Lidya Laura Sutanto, Randysta Rasta Putra, Steven Jayadi Wiyanto, dan Theofrolic Anathapindika Dean):</p>
+<table class="keep">
+<thead><tr><th style="width:24%">Peran</th><th>Fokus Utama</th><th style="width:20%">Anggota</th></tr></thead>
+<tbody>
+<tr><td>Hardware &amp; mekanik</td><td>Koordinasi jasa perakitan dan uji penerimaan (T0 sampai T7), maket dan pelat <em>load cell</em>, kalibrasi, paket baterai</td><td>Diisi tim</td></tr>
+<tr><td>Firmware ESP32</td><td>Firmware probe, penyetelan ambang, mode Armed, pengukuran arus</td><td>Diisi tim</td></tr>
+<tr><td>Backend &amp; dashboard</td><td>Mosquitto, flow Node-RED, FlowFuse Dashboard, keamanan <em>broker</em></td><td>Diisi tim</td></tr>
+<tr><td>QA, dokumentasi &amp; demo</td><td>Rencana uji dan pencatatan hasil, simulasi Wokwi, laporan, skenario demo</td><td>Diisi tim</td></tr>
+</tbody>
+</table>
+<p>Daftar belanja tim memuat jasa perakitan hardware Rp 250.000, sehingga peran hardware bergeser menjadi koordinasi jasa perakitan dan uji penerimaan. Paket desain untuk vendor dibagi menjadi A (hardware), B (firmware), C (server dan <em>dashboard</em>), dan D (paket baterai, opsional); daftar tim baru menunjukkan paket A. Lingkup jasa, penyedia, dan target tanggalnya belum diketahui <span class="tag">[Asumsi Q11]</span>.</p>
+
+<h2 id="s63" data-toc="2">6.3 Rencana Pengujian</h2>
+<p>"Logika lulus di PC" berarti perilaku probe sudah dibuktikan dengan sensor dan <em>broker</em> tiruan, belum dengan hardware. Uji T0 ditambahkan di Revisi 2 sebagai uji pra-daya; bersama T1 sampai T7, uji ini menjadi uji penerimaan hasil jasa perakitan.</p>
+<table>
+<thead><tr><th style="width:15%">Uji</th><th style="width:27%">Cara</th><th>Kriteria lulus</th><th style="width:20%">Status 5 Des 2026</th></tr></thead>
+<tbody>
+<tr><td>T0 Pra-daya</td><td>Sebelum diberi daya: cek kontinuitas sesuai netlist A.3, ukur resistansi 3V3-GND dan VIN-GND, cek posisi <em>jumper</em> V <em>shield</em>. Lalu USB dicolok tanpa modul: ukur 3V3, VIN, dan pin V <em>shield</em></td><td>Semua net sesuai A.3; tidak ada hubung singkat; pin V <em>shield</em> 3,3 V; tidak ada pin modul yang tersambung ke 5 V (kecuali VCC PIR bila Q12 disetujui)</td><td>Belum</td></tr>
+<tr><td>T1 I2C</td><td>Sketch I2C <em>scanner</em></td><td>0x23 dan 0x68 terdeteksi</td><td>Belum</td></tr>
+<tr><td>T2 Reed</td><td>Buka dan tutup 20 kali</td><td>20 pasang LID_OPEN/LID_CLOSE, tanpa <em>event</em> ganda</td><td>Logika lulus di PC</td></tr>
+<tr><td>T3 Tamper</td><td>Buka dan tutup kompartemen 10 kali (<em>limit switch</em>, arus kontak 33 µA)</td><td>10 <em>event</em> TAMPER, tanpa <em>event</em> palsu saat tutup kompartemen diam</td><td>Logika lulus di PC</td></tr>
+<tr><td>T4 Akurasi berat</td><td>3 beban acuan berbeda</td><td><em>Error</em> jauh di bawah ambang C2 (target kurang dari sepertiganya, 8 sampai 10 g); bila gagal dengan <em>load cell</em> 20 kg, ganti 1 kg atau 5 kg</td><td>Belum</td></tr>
+<tr><td>T5 <em>Drift</em> berat</td><td>Dibiarkan 30 menit tanpa perubahan isi; catat suhu ruang</td><td><em>Drift</em> kurang dari sepertiga ambang C2</td><td>Belum</td></tr>
+<tr><td>T6 Cahaya</td><td>Bandingkan lux tertutup dan terbuka</td><td>Selisih jelas di atas fluktuasi kondisi tertutup</td><td>Belum</td></tr>
+<tr><td>T7 Gerak</td><td>Angkat, bawa, guncang</td><td>MOTION dan SHOCK muncul sesuai aksi</td><td>Logika lulus di PC</td></tr>
+<tr><td>T8 Status</td><td>Cabut daya probe saat Live</td><td>Status <code>offline</code> muncul di <em>dashboard</em> dan C8 tercatat</td><td><em>Last Will</em> lulus di PC; <em>dashboard</em> belum</td></tr>
+<tr><td>T9 <em>Buffer</em></td><td>Matikan <em>hotspot</em> 60 detik, buka tutup, hidupkan lagi</td><td><em>Event</em> terkirim setelah tersambung, skor tidak dobel</td><td>Sisi probe lulus di PC; server belum</td></tr>
+<tr><td>T10 Skenario normal</td><td>Ikuti alur trip 3.3.1</td><td>Skor 0, hijau</td><td>Pratinjau lulus di PC; server belum</td></tr>
+<tr><td>T11 Skenario mencurigakan</td><td>Ikuti 3.3.2</td><td>Skor 100, merah, <em>reason code</em> C1, C2, C4</td><td>Pratinjau lulus di PC; server belum</td></tr>
+<tr><td>T12 <em>False alarm</em></td><td>Angkat, bawa, taruh 20 kali di TRANSIT tanpa membuka</td><td>Tidak ada C1 atau C2</td><td>Logika lulus di PC</td></tr>
+<tr><td>T13 Latensi</td><td>Catat waktu kejadian vs tampil di <em>dashboard</em></td><td>Kurang dari 5 detik di mode Live</td><td>Belum</td></tr>
+<tr><td>T14 Daya</td><td>USB tester (Live) dan multimeter seri (Armed)</td><td>Angka tercatat dan estimasi umur baterai dihitung</td><td>Belum</td></tr>
+<tr><td>T15 <em>Soak</em></td><td>Berjalan 2 jam di mode Live</td><td>Tidak ada <em>reset</em> (<em>uptime</em> terus naik)</td><td>Belum</td></tr>
+<tr><td>T16 Keamanan</td><td><em>Publish</em> dari klien tanpa <em>password</em> atau dengan <em>user</em> lain</td><td>Ditolak <em>broker</em></td><td>Belum</td></tr>
+</tbody>
+</table>
+<p>Kalibrasi dilakukan sebelum uji T4 sampai T7. HX711: <code>tare</code> dengan pelat kosong, letakkan beban acuan (misalnya 500 g) lalu <code>cal 500</code>, dan verifikasi dengan beban acuan kedua. BH1750: catat lux saat tutup tertutup dan terbuka di ruang demo; ambang awal 20 lx harus jauh di atas nilai tertutup. MPU6050: rekam akselerasi saat diangkat, dibawa, dan diguncang, lalu letakkan ambang guncangan dan MOT_THR di atas puncak saat dibawa normal.</p>
+
+<h2 id="s64" data-toc="2">6.4 Rencana Anggaran Biaya</h2>
+<p>Tabel berikut adalah daftar belanja tim per 5 Desember 2026. Nama komponen diringkas; harga dan jumlah disalin dari daftar dan belum dicek ulang ke <em>listing</em>. Ref menghubungkan item dengan designator desain, dan Status menunjukkan kecocokannya dengan desain final v1 (alasan di tabel catatan).</p>
+<table>
+<thead><tr><th style="width:5%">No</th><th>Komponen (dari daftar tim)</th><th style="width:14%">Harga × jml (Rp)</th><th style="width:11%">Total (Rp)</th><th style="width:10%">Ref</th><th style="width:22%">Status terhadap desain v1</th></tr></thead>
+<tbody>
+<tr><td class="c">1</td><td>Board ESP32 DOIT (ESP32S), CH340, USB Type-C, plus kabel data</td><td class="r">90.000</td><td class="r">90.000</td><td>U1</td><td>Sesuai dengan syarat</td></tr>
+<tr><td class="c">2</td><td>I/O <em>expansion shield</em> ESP32, <em>base plate</em> untuk DOIT V1 30 pin</td><td class="r">31.500</td><td class="r">31.500</td><td>-</td><td>Sesuai dengan syarat</td></tr>
+<tr><td class="c">3</td><td>Modul sensor cahaya LDR</td><td class="r">11.500</td><td class="r">11.500</td><td>-</td><td><b>Di luar desain v1</b> (Q16)</td></tr>
+<tr><td class="c">4</td><td>GY-302 BH1750</td><td class="r">17.000</td><td class="r">17.000</td><td>U2</td><td>Sesuai</td></tr>
+<tr><td class="c">5</td><td>MPU6050 (<em>listing</em>: "3 axis analog gyroscope accelerometer module")</td><td class="r">59.500</td><td class="r">59.500</td><td>U3</td><td>Sesuai dengan syarat</td></tr>
+<tr><td class="c">6</td><td>PIR HC-SR501</td><td class="r">19.500</td><td class="r">19.500</td><td>-</td><td><b>Di luar desain v1</b>, belum punya pin (Q12)</td></tr>
+<tr><td class="c">7</td><td>Kit modul HX711 + <em>load cell</em> 20 kg</td><td class="r">75.500</td><td class="r">75.500</td><td>U4 + LC1</td><td><b>Perlu diuji</b>: margin akurasi (Q5)</td></tr>
+<tr><td class="c">8</td><td><em>Reed switch</em> kaca 2×14 mm, NO</td><td class="r">4.500</td><td class="r">4.500</td><td>S1</td><td>Sesuai; magnet M1 <b>tidak ada di daftar</b></td></tr>
+<tr><td class="c">9</td><td><em>Micro limit switch</em> roller 3 pin, 5 A 250 V</td><td class="r">4.000</td><td class="r">4.000</td><td>S2</td><td>Sesuai dengan catatan</td></tr>
+<tr><td class="c">10</td><td>LED dan resistor</td><td class="r">5.000</td><td class="r">5.000</td><td>D1, R1 sampai R5</td><td>Nilai perlu dicek</td></tr>
+<tr><td class="c">11</td><td><em>Wiring</em> perkabelan</td><td class="r">20.000</td><td class="r">20.000</td><td>-</td><td>Sesuai</td></tr>
+<tr><td class="c">12</td><td>Transistor TIP122 + <em>breadboard</em> mini</td><td class="r">7.000</td><td class="r">7.000</td><td>-</td><td>TIP122 <b>di luar desain v1</b> (Q14); <em>breadboard</em> dipakai</td></tr>
+<tr><td class="c">13</td><td>Baterai 18650 "1500 mAh"</td><td class="r">17.000 × 2</td><td class="r">34.000</td><td>BT1</td><td><b>Belum dipasang</b> (Q13)</td></tr>
+<tr><td class="c">14</td><td><em>Holder</em> baterai 2 slot + jack</td><td class="r">10.000</td><td class="r">10.000</td><td>BT1</td><td><b>Belum dipasang</b> (Q13)</td></tr>
+<tr><td class="c">15</td><td>Kabel USB micro untuk modul <em>charger</em></td><td class="r">5.000</td><td class="r">5.000</td><td>-</td><td><b>Belum dipasang</b> (Q13)</td></tr>
+<tr><td class="c">16</td><td>Modul <em>charger</em> baterai 18650</td><td class="r">15.000</td><td class="r">15.000</td><td>U5</td><td><b>Belum dipasang</b> (Q13); regulator U6 <b>tidak ada di daftar</b></td></tr>
+<tr><td class="c">17</td><td>Jasa perakitan komponen hardware <em>custom</em></td><td class="r">250.000</td><td class="r">250.000</td><td>-</td><td>Jasa (Q11, Q15)</td></tr>
+<tr><td></td><td colspan="2"><b>Total komponen (no. 1 sampai 16)</b></td><td class="r"><b>409.000</b></td><td colspan="2"></td></tr>
+<tr><td></td><td colspan="2"><b>Total daftar tim (no. 1 sampai 17)</b></td><td class="r"><b>659.000</b></td><td colspan="2"></td></tr>
+</tbody>
+</table>
+<div class="tcap">Catatan per item</div>
+<table>
+<thead><tr><th style="width:12%">No</th><th>Catatan</th></tr></thead>
+<tbody>
+<tr><td class="c">1</td><td>Jumlah pin tidak disebut di <em>listing</em>; diasumsikan 30 pin agar cocok dengan <em>shield</em> no. 2. Semua GPIO pin map v1 keluar di <em>header</em> 30 pin (juga di board 38 pin, tetapi <em>shield</em> tidak cocok). Cek tulisan di kaleng modul dan ukuran <em>flash</em> saat <em>upload</em>.</td></tr>
+<tr><td class="c">2</td><td>Pin V <em>shield</em> wajib di-<em>jumper</em> ke 3,3 V. Pada 5 V, VCC HX711 menjadi 5 V dan DT mengirim logika 5 V ke GPIO19 (E4), dan <em>pull-up</em> I2C pada modul bisa ikut naik ke 5 V. Hanya satu sumber daya pada satu waktu.</td></tr>
+<tr><td class="c">3</td><td>Fungsinya sama dengan BH1750 (E22). Di alat fisik butuh perubahan firmware; di simulasi Wokwi sudah dipakai sebagai pengganti BH1750.</td></tr>
+<tr><td class="c">5</td><td>MPU6050 adalah sensor digital I2C. Modul harus GY-521 8 pin dengan INT dan AD0; tanpa INT, <em>wake</em> karena gerakan (GPIO27) tidak bekerja.</td></tr>
+<tr><td class="c">6</td><td>Belum ada fungsi, pin, dan kode <em>event</em>; PIR mendeteksi orang, padahal prinsip 2.4.1 memantau kaset. Butuh minimal 4,5 V (VIN, bukan 3,3 V; tidak tersedia di baterai rute 1). Kandidat pin GPIO35.</td></tr>
+<tr><td class="c">7</td><td>Kapasitas 20 kg jauh di atas isi 800 g; margin akurasi terhadap ambang C2 tipis (4.4). Cek apakah kit berisi pelat dan baut. Cadangan: <em>load cell</em> 1 kg atau 5 kg bila T4 atau T5 gagal.</td></tr>
+<tr><td class="c">8</td><td><em>Reed</em> kaca tanpa casing perlu selongsong atau dudukan. Magnet M1 harus dibeli terpisah.</td></tr>
+<tr><td class="c">9</td><td>Menggantikan <em>push button</em> desain v1: COM ke GND, NO ke GPIO26, NC tidak dihubungkan. Keandalan kontak pada 33 µA dicek di T3.</td></tr>
+<tr><td class="c">10</td><td>Desain butuh 100 kΩ × 2 (R1, R2), 330 Ω × 1 (R5), dan LED 3 mm × 1; paket baterai menambah R3 dan R4 (4.5). Kapasitor 100 nF (C101, C102) tidak ada di daftar.</td></tr>
+<tr><td class="c">11</td><td>Pastikan jenis ujung kabel cocok dengan <em>header shield</em> dan modul.</td></tr>
+<tr><td class="c">12</td><td>Tidak ada beban yang perlu disaklar: LED cukup dari GPIO13, RGB LED dan buzzer sudah dihapus (E27). Sebagai saklar daya sensor, VCE(sat) sampai 2,0 V (pada 3 A) menggeser GND modul, padahal HX711 dan BH1750 sudah <em>power down</em> lewat firmware. <em>Breadboard</em> mini dipakai untuk R1, R2, C101, C102.</td></tr>
+<tr><td class="c">13 sampai 16</td><td>Susunan <em>holder</em> (seri atau paralel) dan jenis modul <em>charger</em> belum diketahui; U6, SW1, C104 sampai C107 tidak ada di daftar. Sel tanpa merek, kapasitas belum terverifikasi. Rute dan syarat di 4.5.</td></tr>
+<tr><td class="c">17</td><td>Lingkup jasa (paket A saja atau lebih), penyedia, dan target tanggal belum diketahui.</td></tr>
+</tbody>
+</table>
+<div class="tcap">Komponen desain yang belum ada di daftar tim</div>
+<table>
+<thead><tr><th style="width:17%">Ref</th><th>Komponen</th><th style="width:21%">Dibutuhkan untuk</th><th style="width:21%">Estimasi Revisi 1 (Rp)</th></tr></thead>
+<tbody>
+<tr><td>M1</td><td>Magnet untuk <em>reed switch</em></td><td>C1 (tutup); wajib</td><td class="r">Belum dicek</td></tr>
+<tr><td>C101 sampai C103, C107; R3, R4</td><td>Kapasitor keramik 100 nF × 4 dan resistor 100 kΩ 1% × 2 (R3, R4, C103, dan C107 hanya untuk baterai rute 1)</td><td>Filter saklar (wajib); pembagi baterai</td><td class="r">Set R/C: 5.000 - 15.000</td></tr>
+<tr><td>-</td><td>Pelat MDF atau akrilik 3 sampai 5 mm (2 potong) + <em>spacer</em> + baut/mur, kecuali sudah termasuk kit no. 7</td><td>Dudukan <em>load cell</em>; wajib</td><td class="r">15.000 - 30.000</td></tr>
+<tr><td>-</td><td>Kardus maket + pemberat; <em>double tape</em>, lem tembak, label stasiun</td><td>Maket dan demo</td><td class="r">10.000 - 40.000</td></tr>
+<tr><td>U6, C104 sampai C106, SW1</td><td>AP2112K-3.3 + PCB adapter, kapasitor 1 µF × 2 dan 100 µF × 1, saklar geser</td><td>Baterai rute 1</td><td class="r">8.000 - 23.000</td></tr>
+<tr><td>-</td><td><em>Charger</em> 2 sel + BMS 2S, saklar, resistor 100 kΩ dan 33 kΩ 1%</td><td>Baterai rute 2</td><td class="r">Belum dicek</td></tr>
+<tr><td>-</td><td>USB tester (opsional); multimeter dan solder (pinjam lab)</td><td>Uji T0 dan T14</td><td class="r">20.000 - 40.000</td></tr>
+</tbody>
+</table>
+<p class="note">Estimasi Revisi 1 adalah perkiraan kasar per 28 November 2026 dan belum dicek ulang. GPS NEO-6M, DHT22, RGB LED, buzzer, dan regulator AMS1117/HT7333 tetap tidak dibeli, sesuai daftar tim.</p>
+<div class="tcap">Ringkasan biaya terhadap anggaran</div>
+<table class="keep">
+<thead><tr><th>Kelompok</th><th style="width:24%">Item daftar tim</th><th style="width:20%">Jumlah (Rp)</th></tr></thead>
+<tbody>
+<tr><td>Inti sesuai desain final v1</td><td>1, 2, 4, 5, 7 sampai 12</td><td class="r">314.000</td></tr>
+<tr><td>Di luar desain v1 (LDR, PIR)</td><td>3, 6</td><td class="r">31.000</td></tr>
+<tr><td>Paket baterai</td><td>13 sampai 16</td><td class="r">64.000</td></tr>
+<tr><td><b>Total komponen</b></td><td>1 sampai 16</td><td class="r"><b>409.000</b></td></tr>
+<tr><td>Jasa perakitan</td><td>17</td><td class="r">250.000</td></tr>
+<tr><td><b>Total daftar tim</b></td><td>1 sampai 17</td><td class="r"><b>659.000</b></td></tr>
+<tr><td>Selisih total komponen terhadap anggaran awal ± Rp 300.000</td><td>-</td><td class="r">+109.000</td></tr>
+<tr><td>Selisih total daftar tim terhadap anggaran awal ± Rp 300.000</td><td>-</td><td class="r">+359.000</td></tr>
+</tbody>
+</table>
+<p>Bila batas Rp 300.000 tetap berlaku <span class="tag">[Asumsi Q15]</span>, PIR dan modul LDR dapat tidak dibeli (Rp 31.000) dan paket baterai ditunda karena demo memakai USB (Rp 64.000). Total komponen menjadi Rp 314.000, masih sekitar Rp 14.000 di atas anggaran, belum termasuk komponen wajib yang belum ada di daftar. Jasa perakitan Rp 250.000 hampir sebesar seluruh anggaran; perlu dipastikan apakah termasuk anggaran proyek.</p>
+
+<!-- ============================== BAB VII ============================== -->
+<h1 class="bab" id="bab7" data-toc-bab="BAB VII" data-toc-title="PENUTUP">BAB VII <br>PENUTUP</h1>
+<p><em>PhantomCassette</em> versi tugas kuliah ini diharapkan akan membuktikan bahwa konsep kaset <em>decoy</em> bersensor dapat diwujudkan sebagai prototipe <em>Embedded System</em> yang sederhana, terjangkau, dan selesai sesuai <em>timeline</em>. Dengan menggabungkan hardware nyata (ESP32 + sensor murah) dan simulasi untuk komponen mahal, proyek ini tetap mencakup seluruh materi inti, yaitu integrasi sensor, komunikasi nirkabel, logika deteksi, manajemen daya, dan visualisasi <em>real-time</em>, sambil menyampaikan ide keamanan yang bernilai nyata bila dikembangkan lebih lanjut.</p>
+<p>Revisi 1 menetapkan satu pin map sebagai acuan, memperbaiki jalur daya, memindahkan konteks zona dan skor ke server Node-RED, serta menambahkan rencana pengujian dan anggaran. Revisi 2 menyesuaikan proposal dengan daftar komponen tim. Pin map final v1 tetap berlaku untuk board DOIT 30 pin, tetapi PIR, TIP122, dan modul LDR belum memiliki fungsi di desain, paket baterai belum dapat dirakit dengan aman dari komponen yang ada, beberapa komponen wajib belum dibeli, dan total biaya melebihi anggaran Rp 300.000. Draf firmware sudah terkompilasi dan logikanya teruji di PC, tetapi belum ada bagian yang diuji di hardware fisik. Langkah berikutnya adalah menjawab pertanyaan terbuka Q1 sampai Q16 (Lampiran A.6), melengkapi komponen, menjalankan simulasi Wokwi, lalu merakit dan menguji probe sesuai Bab VI.</p>
+<p>Bila suatu saat dikembangkan menjadi produk nyata, Wi-Fi perlu diganti LTE-M/NB-IoT + GNSS dengan <em>store-and-forward</em> (sinyal di dalam brankas baja dan kendaraan CIT harus diuji dahulu), desain daya dibuat khusus tanpa board DevKit, bentuk kaset disesuaikan dengan mesin ATM bersama vendor ATM dan perusahaan CIT, keamanan perangkat diperkuat (<em>secure boot</em>, <em>flash encryption</em>, TLS), dan penggunaan <em>decoy</em> diatur kebijakan internal serta UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi.</p>
+
+<!-- ============================== DAFTAR PUSTAKA ============================== -->
+<h1 class="bab" id="pustaka" data-toc-bab="DAFTAR PUSTAKA">DAFTAR PUSTAKA</h1>
+<p class="ni small" style="margin-left:0">Datasheet dan dokumentasi diverifikasi pada 28 November 2026; sumber firmware dan simulasi pada 30 November 2026; sumber komponen daftar tim (nomor 23 sampai 31) pada 5 Desember 2026.</p>
+<ol class="ref">
+<li>Espressif Systems. <i>ESP32 Series Datasheet</i>, v5.3. <span class="url">https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf</span></li>
+<li>Espressif Systems. <i>ESP32-WROOM-32 Datasheet</i>, v2.9. <span class="url">https://academy.cba.mit.edu/classes/networking_communications/ESP32/esp32-wroom-32_datasheet_en.pdf</span></li>
+<li>Espressif Systems. <i>ESP32-DevKitC V4 User Guide</i>. <span class="url">https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html</span></li>
+<li>Espressif Systems. <i>ESP-IDF Programming Guide: GPIO &amp; RTC GPIO</i> (v5.1.2). <span class="url">https://docs.espressif.com/projects/esp-idf/en/v5.1.2/api-reference/peripherals/gpio.html</span></li>
+<li>Espressif Systems. <i>ESP-IDF Programming Guide: ADC</i> (v4.4.7) dan <i>Arduino-ESP32 ADC API</i>. <span class="url">https://docs.espressif.com/projects/esp-idf/en/v4.4.7/esp32/api-reference/peripherals/adc.html</span>; <span class="url">https://docs.espressif.com/projects/arduino-esp32/en/latest/api/adc.html</span></li>
+<li>Espressif Systems. <i>ESP-IDF Programming Guide: Sleep Modes</i>. <span class="url">https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/system/sleep_modes.html</span></li>
+<li>Espressif Systems. <i>ESP-IDF Programming Guide: ESP-MQTT</i> (v5.2.4) dan kode sumber esp-mqtt. <span class="url">https://docs.espressif.com/projects/esp-idf/en/v5.2.4/esp32/api-reference/protocols/mqtt.html</span>; <span class="url">https://github.com/espressif/esp-mqtt</span></li>
+<li>Espressif Systems. <i>Arduino-ESP32 releases</i> dan <i>package index</i>. <span class="url">https://github.com/espressif/arduino-esp32/releases</span></li>
+<li>N. O'Leary. <i>PubSubClient README</i>. <span class="url">https://cdn.jsdelivr.net/gh/knolleary/pubsubclient@master/README.md</span></li>
+<li>bogde. <i>HX711 Arduino Library</i> (v0.7.5). <span class="url">https://github.com/bogde/HX711</span></li>
+<li>AVIA Semiconductor. <i>HX711 Datasheet</i>, V2.0. <span class="url">https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/73/HX711.pdf</span></li>
+<li>SparkFun Electronics. <i>Load Cell Amplifier HX711 Breakout Hookup Guide</i>. <span class="url">https://learn.sparkfun.com/tutorials/load-cell-amplifier-hx711-breakout-hookup-guide/all?print=1</span></li>
+<li>ROHM Semiconductor. <i>BH1750FVI Datasheet</i>, Rev.C. <span class="url">https://shop.cpu.com.tw/upload/2013/10/GY-302.pdf</span></li>
+<li>InvenSense. <i>MPU-6000/MPU-6050 Product Specification</i>, Rev 3.4. <span class="url">https://www.mikrocontroller.net/attachment/236856/MPU-6050.pdf</span></li>
+<li>InvenSense. <i>MPU-6000/MPU-6050 Register Map and Descriptions</i>, Rev 3.2 dan Rev 4.0. <span class="url">https://shop.cpu.com.tw/upload/2013/03/RM-MPU-6000A.pdf</span>; <span class="url">https://forums.parallax.com/uploads/attachments/65170/100077.pdf</span></li>
+<li>Diodes Incorporated. <i>AP2112 Datasheet</i>, Rev 2-2. <span class="url">https://cdn.sparkfun.com/assets/2/e/d/f/2/AP2112_datasheet.pdf</span></li>
+<li>Advanced Monolithic Systems. <i>AMS1117 Datasheet</i>. <span class="url">https://files.waveshare.com/upload/b/b8/AMS1117-datasheet.pdf</span></li>
+<li>Holtek Semiconductor. <i>HT73xx-1 Datasheet</i>, Rev 1.20, dan <i>HT78xx Datasheet</i>, Rev 1.50. <span class="url">https://www.endrich.com/Datenbl%C3%A4tter/Aktive%20Komponenten/HT73xx-1v120.pdf</span>; <span class="url">https://www.mikrocontroller.net/attachment/432409/HT78xx.pdf</span></li>
+<li><i>TP4056 Datasheet</i> dan <i>DW01 Datasheet</i>. <span class="url">https://www.mikrocontroller.net/attachment/273612/TP4056.pdf</span>; <span class="url">https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7158/5272_DW01.pdf</span></li>
+<li>Eclipse Mosquitto. <i>Migrating to 2.0</i>. <span class="url">https://mosquitto.org/documentation/migrating-to-2-0/</span></li>
+<li>FlowFuse. <i>Node-RED Dashboard Formally Deprecated</i> (2024). <span class="url">https://flowfuse.com/blog/2024/06/dashboard-1-deprecated/</span></li>
+<li>Wokwi. <i>Wokwi Docs</i>: panduan ESP32, Wi-Fi ESP32, <i>libraries.txt</i>, format <i>diagram.json</i>, part HX711, MPU6050, dan <i>photoresistor sensor</i>. <span class="url">https://docs.wokwi.com/</span></li>
+<li>espboards.dev. <i>ESP32 DOIT DEVKIT V1</i>: pinout, pin yang dikeluarkan, regulator, dan pin VIN. <span class="url">https://www.espboards.dev/esp32/esp32doit-devkit-v1/</span></li>
+<li>ProtoSupplies. <i>ESP32-S Expansion Board 38-pin</i>: input DC, regulator 5 V, dan <i>jumper</i> pin V. <span class="url">https://protosupplies.com/product/esp32-s-expansion-board-38-pin/</span></li>
+<li>ebuild electronics. <i>ESP32 Development Board Baseboard 30 pins</i>. <span class="url">https://ebuildelectronics.odoo.com/shop/esp32-development-board-baseboard-30pins-441</span></li>
+<li>Electrokit. <i>HC-SR501 PIR motion sensor</i>, datasheet. <span class="url">https://electrokit.com/upload/quick/17/af/010a_41015509-ds.pdf</span></li>
+<li>Rapid Electronics. <i>HC-SR501 PIR sensor module</i>, datasheet. <span class="url">https://static.rapidonline.com/pdf/74-1108_v2.pdf</span></li>
+<li>Components101. <i>HC-SR501 PIR Sensor</i>. <span class="url">https://components101.com/sensors/hc-sr501-pir-sensor</span></li>
+<li>onsemi. <i>TIP120, TIP121, TIP122 (NPN); TIP125, TIP126, TIP127 (PNP) Plastic Medium-Power Complementary Silicon Transistors</i>, TIP120/D. <span class="url">https://www.onsemi.com/pdf/datasheet/tip120-d.pdf</span></li>
+<li>Core Electronics. <i>Makerverse 20kg Load Cell</i>. <span class="url">https://core-electronics.com.au/makerverse-20kg-load-cell.html</span></li>
+<li>Makers Electronics. <i>Load Cell 20kg Straight Bar Weight Sensor</i>. <span class="url">https://makerselectronics.com/product/load-cell-20kg-straight-bar-weight-sensor/</span></li>
+</ol>
+
+<!-- ============================== LAMPIRAN ============================== -->
+<h1 class="bab" id="lampiran" data-toc-bab="LAMPIRAN">LAMPIRAN</h1>
+<p>Bagian ini merinci sambungan pin board ESP32 DOIT DevKit V1 (30 pin, dari daftar tim) ke setiap komponen sesuai pin map final v1. Pin map ini awalnya disusun untuk ESP32-DevKitC 38 pin; semua GPIO yang dipakainya juga keluar di <em>header</em> board DOIT 30 pin, sehingga tidak ada pin yang berubah. Pin dipilih agar tidak bentrok dengan <em>strapping pin</em> (GPIO0, 2, 5, 12, 15), pin <em>flash</em> (GPIO6 sampai 11), pin PSRAM pada modul WROVER (GPIO16/17), UART0 untuk <em>upload</em> (GPIO1/3), dan ADC2 yang tidak dapat dipakai saat Wi-Fi aktif. Tiga input <em>wake</em> (GPIO25, 26, 27) berada di RTC GPIO. Label pin di board atau <em>shield</em> dapat tertulis D21, IO21, G21, atau 21; semuanya berarti GPIO21. Sambungkan berdasarkan nomor GPIO, bukan posisi fisik pin.</p>
+
+<h2 id="a1" data-toc="2">A.1 Tabel Sambungan Pin</h2>
+<table>
+<thead><tr><th style="width:22%">Komponen</th><th style="width:18%">Pin Komponen</th><th style="width:16%">Pin ESP32</th><th>Keterangan</th></tr></thead>
+<tbody>
+<tr><td>U2 BH1750 (cahaya, I2C)</td><td>VCC</td><td>3V3</td><td>VCC chip 2,4 sampai 3,6 V</td></tr>
+<tr><td></td><td>GND</td><td>GND</td><td>-</td></tr>
+<tr><td></td><td>SDA</td><td>GPIO21</td><td>Bus I2C bersama</td></tr>
+<tr><td></td><td>SCL</td><td>GPIO22</td><td>Bus I2C bersama, maksimal 400 kHz</td></tr>
+<tr><td></td><td>ADDR</td><td>GND</td><td>Alamat I2C 0x23</td></tr>
+<tr><td>U3 MPU6050 (IMU, I2C)</td><td>VCC</td><td>3V3</td><td>VDD chip 2,375 sampai 3,46 V</td></tr>
+<tr><td></td><td>GND</td><td>GND</td><td>-</td></tr>
+<tr><td></td><td>SDA</td><td>GPIO21</td><td>Bus I2C bersama</td></tr>
+<tr><td></td><td>SCL</td><td>GPIO22</td><td>Bus I2C bersama</td></tr>
+<tr><td></td><td>AD0</td><td>GND</td><td>Alamat I2C 0x68, dihubungkan eksplisit</td></tr>
+<tr><td></td><td>INT</td><td>GPIO27</td><td><em>Motion interrupt</em> dan <em>wake</em> ext1 (RTC_GPIO17); <em>pull-down</em> internal diaktifkan firmware</td></tr>
+<tr><td></td><td>XDA, XCL</td><td>Tidak dihubungkan</td><td>Bus I2C sekunder</td></tr>
+<tr><td>S1 <em>Reed switch</em> kaca (tutup)</td><td>Kaki 1</td><td>GPIO25</td><td><em>Pull-up</em> R1 100 kΩ ke 3V3 + C101 100 nF ke GND (RTC_GPIO6)</td></tr>
+<tr><td></td><td>Kaki 2</td><td>GND</td><td>Tutup tertutup = LOW, terbuka = HIGH</td></tr>
+<tr><td>S2 <em>Limit switch</em> (tamper)</td><td>NO</td><td>GPIO26</td><td><em>Pull-up</em> R2 100 kΩ ke 3V3 + C102 100 nF ke GND (RTC_GPIO7)</td></tr>
+<tr><td></td><td>COM</td><td>GND</td><td>Tuas tertekan tutup kompartemen = LOW, dibuka = HIGH</td></tr>
+<tr><td></td><td>NC</td><td>Tidak dihubungkan</td><td>Cek dengan multimeter: NO dan COM tersambung hanya saat tuas ditekan</td></tr>
+<tr><td>U4 HX711 (ADC <em>load cell</em>)</td><td>VCC</td><td>3V3</td><td>Hanya 3V3 (pin V <em>shield</em> harus 3,3 V); jangan ke 5V/VIN</td></tr>
+<tr><td></td><td>GND</td><td>GND</td><td>-</td></tr>
+<tr><td></td><td>DT (DOUT)</td><td>GPIO19</td><td>Jalur data; HIGH = data belum siap</td></tr>
+<tr><td></td><td>SCK (PD_SCK)</td><td>GPIO4</td><td>Jalur <em>clock</em> dan <em>power down</em>; RTC_GPIO10, bukan <em>strapping pin</em>, ditahan HIGH saat <em>deep sleep</em></td></tr>
+<tr><td>LC1 <em>Load cell</em> 20 kg → HX711</td><td>Merah (E+)</td><td>HX711 E+</td><td>Eksitasi; warna sesuai dokumentasi <em>load cell</em> 20 kg sejenis, tetapi tetap ukur dahulu</td></tr>
+<tr><td></td><td>Hitam (E−)</td><td>HX711 E−</td><td>Eksitasi</td></tr>
+<tr><td></td><td>Putih (A−)</td><td>HX711 A−</td><td>Sinyal</td></tr>
+<tr><td></td><td>Hijau (A+)</td><td>HX711 A+</td><td>Sinyal; bila berat terbaca negatif, tukar A+ dan A−</td></tr>
+<tr><td>D1 LED <em>debug</em></td><td>Anoda (lewat R5 330 Ω)</td><td>GPIO13</td><td>Mati di mode Armed</td></tr>
+<tr><td></td><td>Katoda</td><td>GND</td><td>-</td></tr>
+<tr><td>R3/R4 pembagi baterai (opsi B)</td><td>Titik tengah</td><td>GPIO33</td><td>Rute 1: VBAT/2 (4,2 V menjadi 2,1 V). Rute 2: R4 33 kΩ (8,4 V menjadi 2,08 V). ADC1_CH5, <em>attenuation</em> 11 dB; C103 100 nF ke GND</td></tr>
+<tr><td>U6 AP2112K-3.3 (opsi B rute 1) <span class="tag">[Tidak ada di daftar]</span></td><td>VOUT</td><td>3V3</td><td>Hanya bila USB tidak dipakai (SW1 <em>off</em> saat USB dicolok); belum terverifikasi untuk board DOIT</td></tr>
+<tr><td>Modul LDR (Wokwi; fisik hanya bila Q16 disetujui)</td><td>AO</td><td>GPIO34</td><td>Pengganti BH1750 di simulasi; GPIO34 hanya input. Di alat fisik: VCC ke 3V3 (bukan 5 V), DO tidak dihubungkan</td></tr>
+<tr><td>PIR HC-SR501 (belum ditetapkan, Q12) <span class="tag">[Di luar desain v1]</span></td><td>VCC</td><td>VIN (5 V)</td><td>Butuh 4,5 sampai 20 V; tidak bisa dari 3V3 atau pin V <em>shield</em> 3,3 V. Hanya pada opsi A (USB) atau baterai rute 2</td></tr>
+<tr><td></td><td>OUT</td><td>Kandidat GPIO35</td><td>Keluaran TTL 3,3 V. GPIO35 hanya input, RTC_GPIO5, ADC1_CH7, tanpa <em>pull-up/down</em> internal; belum dipakai firmware</td></tr>
+<tr><td></td><td>GND</td><td>GND</td><td>-</td></tr>
+<tr><td>TIP122 (Q14) <span class="tag">[Di luar desain v1]</span></td><td>B, C, E</td><td>Tidak dihubungkan</td><td>Tidak ada beban di desain</td></tr>
+</tbody>
+</table>
+<p class="note">VIN (5 V) U1 hanya untuk VCC PIR bila Q12 disetujui. Pin V <em>shield</em> di-<em>jumper</em> ke 3,3 V dan dicek di T0. Tidak dihubungkan: kanal B HX711, NC <em>limit switch</em>, pin samping kedua SW1, TIP122.</p>
+
+<h2 id="a2" data-toc="2" style="break-before:page">A.2 Diagram Rangkaian</h2>
+<figure>
+<img src="img/skematik-r2.png" alt="Skematik desain final v1 dengan komponen daftar tim" style="width:92%">
+<figcaption>Gambar 2. Skematik desain final v1 dengan komponen daftar tim; designator sama dengan netlist (A.3) dan BOM (6.4)</figcaption>
+</figure>
+<p>Reed (GPIO25), tamper (GPIO26), dan INT MPU6050 (GPIO27) adalah tiga sumber <em>wake</em> ext1. Semua label 3V3 adalah rel yang sama. Blok bergaris putus-putus (paket baterai rute 1 dan pembagi baterai) hanya dipasang bila opsi B dipakai; rute 2 tidak digambar karena belum diverifikasi. PIR, TIP122, dan modul LDR fisik tidak digambar karena belum memiliki fungsi di desain (Q12, Q14, Q16). Urutan pin pada gambar disusun per fungsi, bukan urutan fisik <em>header</em>.</p>
+
+<h2 id="a3" data-toc="2" style="break-before:page">A.3 Netlist</h2>
+<p class="ni" style="margin-left:0.7cm">Netlist ini menjadi acuan uji kontinuitas sebelum probe diberi daya (uji T0). Net bertanda opsi B mengikuti baterai rute 1 (4.5); net untuk PIR dan baterai rute 2 belum dicantumkan karena menunggu Q12 dan Q13.</p>
+<table>
+<thead><tr><th style="width:17%">Net</th><th style="width:25%">Fungsi</th><th>Terhubung ke</th></tr></thead>
+<tbody>
+<tr><td><code>3V3</code></td><td>Rel daya 3,3 V</td><td>U1 pin 3V3; U2 VCC; U3 VCC; U4 VCC; R1; R2. Opsi B: U6 VOUT, C105, C106 (+), C107</td></tr>
+<tr><td><code>GND</code></td><td><em>Ground</em> bersama</td><td>U1 GND; U2 GND dan ADDR; U3 GND dan AD0; U4 GND; S1 kaki 2; S2 COM; C101; C102; D1 katoda. Opsi B: U5 OUT−, U6 GND, R4, C103, C104, C105, C106 (−), C107</td></tr>
+<tr><td><code>I2C_SDA</code></td><td>Data I2C</td><td>U1 GPIO21; U2 SDA; U3 SDA</td></tr>
+<tr><td><code>I2C_SCL</code></td><td><em>Clock</em> I2C</td><td>U1 GPIO22; U2 SCL; U3 SCL</td></tr>
+<tr><td><code>MPU_INT</code></td><td><em>Motion interrupt</em>, sumber <em>wake</em></td><td>U1 GPIO27; U3 INT</td></tr>
+<tr><td><code>HX_DT</code></td><td>Data HX711</td><td>U1 GPIO19; U4 DT</td></tr>
+<tr><td><code>HX_SCK</code></td><td><em>Clock</em> dan <em>power down</em> HX711</td><td>U1 GPIO4; U4 SCK</td></tr>
+<tr><td><code>LID</code></td><td>Status tutup, sumber <em>wake</em></td><td>U1 GPIO25; S1 kaki 1; R1; C101</td></tr>
+<tr><td><code>TAMPER</code></td><td>Status kompartemen, sumber <em>wake</em></td><td>U1 GPIO26; S2 NO; R2; C102</td></tr>
+<tr><td><code>LED</code></td><td>Indikator</td><td>U1 GPIO13; R5</td></tr>
+<tr><td><code>LED_A</code></td><td>Anoda LED</td><td>R5; D1 anoda</td></tr>
+<tr><td><code>EXC+</code>, <code>EXC−</code></td><td>Eksitasi <em>load cell</em></td><td>U4 E+ dan LC1 kabel merah; U4 E− dan LC1 kabel hitam (wajib diukur)</td></tr>
+<tr><td><code>SIG−</code>, <code>SIG+</code></td><td>Sinyal <em>load cell</em></td><td>U4 A− dan LC1 kabel putih; U4 A+ dan LC1 kabel hijau (wajib diukur)</td></tr>
+<tr><td><code>BAT+</code>, <code>BAT−</code> (opsi B)</td><td>Kutub sel</td><td>BT1 + ke U5 B+; BT1 − ke U5 B−. <code>BAT−</code> tidak disambung ke GND sistem</td></tr>
+<tr><td><code>PACK+</code> (opsi B)</td><td>Keluaran terproteksi</td><td>U5 OUT+; SW1 pin tengah</td></tr>
+<tr><td><code>VBAT</code> (opsi B)</td><td>Baterai setelah saklar</td><td>SW1 salah satu pin samping; U6 VIN; U6 EN; C104; R3</td></tr>
+<tr><td><code>VBAT_SENSE</code> (opsi B)</td><td>VBAT/2 ke ADC</td><td>U1 GPIO33; R3; R4; C103</td></tr>
+</tbody>
+</table>
+
+<h2 id="a4" data-toc="2">A.4 Komponen Pendukung</h2>
+<p class="ni" style="margin-left:0.7cm">Designator kapasitor dimulai dari C101 agar tidak tertukar dengan kode <em>event</em> C1 sampai C9. Nilai resistor dicocokkan dengan item 10 daftar tim; kapasitor belum ada di daftar.</p>
+<table>
+<thead><tr><th style="width:9%">Ref</th><th style="width:24%">Nilai</th><th style="width:20%">Antara net</th><th>Fungsi</th><th style="width:11%">Dipasang</th></tr></thead>
+<tbody>
+<tr><td>R1</td><td>100 kΩ, 1/4 W</td><td><code>3V3</code> - <code>LID</code></td><td><em>Pull-up</em> eksternal; tetap bekerja saat <em>deep sleep</em> tanpa <em>pull-up</em> internal</td><td>Selalu</td></tr>
+<tr><td>R2</td><td>100 kΩ, 1/4 W</td><td><code>3V3</code> - <code>TAMPER</code></td><td><em>Pull-up</em> eksternal</td><td>Selalu</td></tr>
+<tr><td>C101</td><td>100 nF keramik</td><td><code>LID</code> - <code>GND</code></td><td>Filter derau kabel saklar (boleh dilepas bila mengganggu)</td><td>Selalu</td></tr>
+<tr><td>C102</td><td>100 nF keramik</td><td><code>TAMPER</code> - <code>GND</code></td><td>Filter derau kabel saklar (boleh dilepas bila mengganggu)</td><td>Selalu</td></tr>
+<tr><td>R5</td><td>330 Ω, 1/4 W</td><td><code>LED</code> - <code>LED_A</code></td><td>Pembatas arus LED</td><td>Selalu</td></tr>
+<tr><td>D1</td><td>LED 3 mm</td><td><code>LED_A</code> - <code>GND</code></td><td>Indikator <em>debug</em></td><td>Selalu</td></tr>
+<tr><td>R3</td><td>100 kΩ, 1%</td><td><code>VBAT</code> - <code>VBAT_SENSE</code></td><td>Pembagi atas (arus 21 µA pada 4,2 V)</td><td>Opsi B</td></tr>
+<tr><td>R4</td><td>100 kΩ, 1% (rute 2: 33 kΩ, 1%)</td><td><code>VBAT_SENSE</code> - <code>GND</code></td><td>Pembagi bawah; pada rute 2, 8,4 V menjadi 2,08 V</td><td>Opsi B</td></tr>
+<tr><td>C103</td><td>100 nF keramik</td><td><code>VBAT_SENSE</code> - <code>GND</code></td><td>Menstabilkan pembacaan ADC dari sumber berimpedansi tinggi</td><td>Opsi B</td></tr>
+<tr><td>C104</td><td>Minimal 1 µF keramik X5R/X7R</td><td><code>VBAT</code> - <code>GND</code>, dekat U6</td><td>Syarat stabilitas datasheet AP2112</td><td>Opsi B</td></tr>
+<tr><td>C105</td><td>Minimal 1 µF keramik X5R/X7R</td><td><code>3V3</code> - <code>GND</code>, dekat U6</td><td>Syarat stabilitas datasheet AP2112</td><td>Opsi B</td></tr>
+<tr><td>C106</td><td>100 µF elektrolit, minimal 6,3 V</td><td><code>3V3</code> - <code>GND</code>, dekat pin 3V3 U1</td><td>Cadangan arus saat Wi-Fi <em>transmit</em></td><td>Opsi B</td></tr>
+<tr><td>C107</td><td>100 nF keramik</td><td><code>3V3</code> - <code>GND</code>, dekat pin 3V3 U1</td><td><em>Decoupling</em></td><td>Opsi B</td></tr>
+<tr><td>SW1</td><td>Saklar geser SPDT, minimal 1 A</td><td><code>PACK+</code> - <code>VBAT</code></td><td>Pemutus baterai</td><td>Opsi B</td></tr>
+</tbody>
+</table>
+
+<h2 id="a5" data-toc="2" style="break-before:page">A.5 Simulasi Wokwi</h2>
+<p>Paket simulasi (<code>sketch.ino</code>, <code>diagram.json</code>, <code>libraries.txt</code>, dan panduan berbahasa Indonesia) menjalankan firmware yang sama dengan pin map final v1. Rangkaian berisi 11 komponen dan 29 koneksi. Paket ini siap dibuka di wokwi.com tetapi belum pernah dijalankan di sana <span class="tag">[Belum diverifikasi]</span>. Simulasi memakai part ESP32 DevKitC V4 dari Wokwi; nomor GPIO-nya sama dengan board DOIT 30 pin, sehingga firmware dan pin map tetap berlaku untuk alat fisik. PIR, TIP122, dan paket baterai tidak dimodelkan, dan <em>limit switch</em> S2 diwakili <em>slide switch</em>.</p>
+<figure>
+<img src="img/wokwi.png" alt="Rangkaian simulasi Wokwi" style="width:88%">
+<figcaption>Gambar 3. Rangkaian simulasi Wokwi, dirender dari diagram.json dengan pustaka grafis resmi Wokwi (@wokwi/elements 1.9.2), bukan tangkapan layar situs Wokwi</figcaption>
+</figure>
+<table class="keep">
+<thead><tr><th style="width:27%">Desain fisik</th><th style="width:30%">Di Wokwi</th><th>Catatan</th></tr></thead>
+<tbody>
+<tr><td>U2 BH1750 (I2C 0x23)</td><td>Modul LDR, AO ke GPIO34</td><td>Wokwi tidak memiliki part BH1750; lux dihitung dari ADC dengan rumus dokumentasi part Wokwi. Ambang C1 tetap 20 lx</td></tr>
+<tr><td>S1 <em>reed</em>, S2 <em>limit switch</em></td><td><em>Slide switch</em> + R1/R2 100 kΩ, GPIO25 dan GPIO26</td><td>Tuas kiri = tertutup/tertekan (LOW), kanan = terbuka (HIGH)</td></tr>
+<tr><td>R3/R4 pembagi baterai</td><td>Potensiometer ke GPIO33 (mewakili VBAT/2)</td><td>Nilai awal setara sekitar 4,1 V</td></tr>
+<tr><td>LC1 <em>load cell</em> 20 kg + U4</td><td>Part HX711 Wokwi tipe 5 kg</td><td>Raw 0 sampai 2100 untuk 0 sampai 5 kg, sehingga 0,42 <em>count</em>/g (resolusi sekitar 2,4 g); faktor kalibrasi alat fisik berbeda</td></tr>
+<tr><td><em>Deep sleep</em> ESP32</td><td>Diemulasikan dengan <em>polling</em></td><td>Wokwi hanya mensimulasikan sebagian RTC ESP32</td></tr>
+<tr><td>C101-C107, U5, U6, BT1, PIR, TIP122</td><td>Tidak disimulasikan</td><td>C101-C107, U5, U6, BT1: tidak ada part-nya di Wokwi. PIR dan TIP122: belum punya fungsi di desain</td></tr>
+</tbody>
+</table>
+<p>Cara membuka: buka https://wokwi.com/projects/new/esp32, ganti isi <code>sketch.ino</code> dan <code>diagram.json</code> dengan file paket, tambahkan "HX711 Arduino Library" versi 0.7.5 (lewat Library Manager atau <code>libraries.txt</code>), lalu tekan Play dan ketik perintah di Serial Monitor. Di simulasi, <em>broker</em> diganti <em>broker</em> publik HiveMQ melalui Wi-Fi <code>Wokwi-GUEST</code>; <em>broker</em> ini dapat dibaca siapa saja, sehingga tidak boleh dipakai untuk data sensitif. Pratinjau skor di Serial Monitor hanya alat bantu demo; skor resmi tetap dihitung server.</p>
+<table class="keep">
+<thead><tr><th style="width:17%">Skenario</th><th>Langkah singkat</th><th style="width:34%">Hasil yang diharapkan</th></tr></thead>
+<tbody>
+<tr><td>A. Normal</td><td><code>zone VAULT</code>, <code>trip</code>; <code>zone PREPARASI</code>, buka tutup, beban 1000 g, tutup lagi; <code>seal</code>; <code>zone TRANSIT</code>, gerakkan MPU6050; <code>zone ATM</code>, <code>status</code></td><td>Skor 0, hijau (uji T10)</td></tr>
+<tr><td>B. Mencurigakan</td><td>Beban 1000 g, <code>seal</code>; <code>zone TRANSIT</code>; buka tutup; turunkan beban ke 800 g dan diamkan; <code>freeze on</code>, gerakkan MPU6050</td><td>LID_OPEN (C1), WEIGHT_DELTA -200 (C2), MOTION (C4); skor 100, merah (uji T11)</td></tr>
+<tr><td>C. Mode Armed</td><td><code>mode armed</code>; geser S1 ke kanan; tunggu 5 menit</td><td>Status <code>sleeping</code>; bangun karena <em>reed</em>, kirim LID_OPEN, tidur lagi; <em>heartbeat</em> tiap 5 menit</td></tr>
+<tr><td>D. Kode lain</td><td>Akselerasi Z ke 1,9 g lalu kembali, tiga kali dalam 60 detik; geser S2 ke kanan; lepas kabel SDA U3</td><td>SHOCK (C5), TAMPER (C7), SENSOR_FAIL (C9). Cara C9 ini belum dicoba di Wokwi</td></tr>
+</tbody>
+</table>
+
+<h2 id="a6" data-toc="2">A.6 Asumsi dan Pertanyaan Terbuka</h2>
+<p class="ni" style="margin-left:0.7cm">Pertanyaan berikut belum dijawab tim, kecuali yang ditandai terjawab atau sebagian terjawab oleh daftar komponen tim tanggal 5 Desember 2026. Q12 sampai Q16 baru di Revisi 2. Proposal ini memakai asumsi di kolom ketiga; jawaban yang berbeda berarti bagian terkait direvisi.</p>
+<table>
+<thead><tr><th style="width:7%">No</th><th style="width:33%">Pertanyaan</th><th>Asumsi yang dipakai atau jawaban</th><th style="width:15%">Dibutuhkan sebelum</th></tr></thead>
+<tbody>
+<tr><td>Q1</td><td>Komponen di diagram awal yang bertanda "3D saja" atau "Wokwi saja" (GPS, DHT22, baterai, RGB, buzzer): dibeli fisik atau tidak?</td><td>Sebagian terjawab: daftar tim tidak memuat GPS, DHT22, RGB, dan buzzer (sesuai asumsi), tetapi memuat sel 18650, <em>holder</em>, dan modul <em>charger</em> (lihat Q13). Build fisik = sensor inti + saklar tamper</td><td>Belanja komponen</td></tr>
+<tr><td>Q2</td><td>Probe saat demo memakai USB/<em>power bank</em> atau baterai 18650? Apakah target 72 jam ikut dinilai?</td><td>MVP lewat USB. Sel 18650 sudah ada di daftar tim, tetapi baru dipasang di minggu 6 setelah Q13 dijawab</td><td>Belanja komponen</td></tr>
+<tr><td>Q3</td><td>Apakah dosen mewajibkan <em>dashboard</em> di-<em>host</em> di ESP32? Apakah ada laptop atau Raspberry Pi saat demo?</td><td>Mosquitto + Node-RED di laptop tim</td><td>Minggu 1</td></tr>
+<tr><td>Q4</td><td>Bagaimana zona diketahui saat demo: tombol di <em>dashboard</em> atau node <em>checkpoint</em>? Apakah ada ESP32 kedua?</td><td>Tombol zona di <em>dashboard</em>; node <em>checkpoint</em> opsional</td><td>Minggu 4</td></tr>
+<tr><td>Q5</td><td>Berapa dimensi maket dan berat total pemberat?</td><td>Isi + pelat atas paling berat 800 g. Daftar tim memakai <em>load cell</em> 20 kg; dipertahankan bila T4 dan T5 lulus, selain itu diganti 1 kg atau 5 kg</td><td>Belanja komponen</td></tr>
+<tr><td>Q6</td><td>Apa definisi C6? Seperti apa jendela beku untuk demo? Berapa kali guncangan dianggap "berulang"?</td><td>C6 dicadangkan; C7 = tamper. Jendela beku = <em>toggle</em> di <em>dashboard</em>. Berulang = minimal 3 guncangan dalam 60 detik</td><td>Minggu 4</td></tr>
+<tr><td>Q7</td><td>Board ESP32 apa yang dibeli atau sudah dimiliki?</td><td>Terjawab: board ESP32 DOIT (CH340, USB Type-C) dengan I/O <em>shield</em> untuk DOIT V1 30 pin. Pin map v1 tetap; jumlah pin board dicek saat barang datang</td><td>-</td></tr>
+<tr><td>Q8</td><td>Jaringan apa yang dipakai saat demo?</td><td><em>Hotspot</em> atau <em>router</em> khusus tim, WPA2-Personal, IP <em>broker</em> tetap</td><td>Minggu 3</td></tr>
+<tr><td>Q9</td><td>Apakah model 3D dicetak sebagai <em>enclosure</em> atau tetap kardus?</td><td>Kardus + pelat kaku untuk <em>load cell</em></td><td>Minggu 6</td></tr>
+<tr><td>Q10</td><td>Siapa memegang hardware, firmware, <em>backend</em>/<em>dashboard</em>, dan dokumentasi/<em>testing</em>?</td><td>Usulan peran di 6.2; nama diisi tim</td><td>Minggu 1</td></tr>
+<tr><td>Q11</td><td>Apakah pembuatan diserahkan ke vendor IoT? Jika ya, paket mana (A sampai D) dan kapan target selesainya?</td><td>Sebagian terjawab: daftar tim memuat jasa perakitan hardware Rp 250.000. Asumsi: jasa mengerjakan paket A; firmware, server, dan <em>dashboard</em> dikerjakan tim. Penyedia dan target tanggal belum diketahui</td><td>Menyerahkan komponen ke jasa perakitan</td></tr>
+<tr><td>Q12</td><td>Untuk apa PIR HC-SR501 dipakai, <em>event</em> apa yang dihasilkan, dan di zona mana? Bagaimana kaitannya dengan prinsip 2.4.1 (yang dipantau kaset, bukan orang)?</td><td>PIR tidak dipasang. Bila dipakai: VCC ke VIN (5 V), OUT ke GPIO35, kode <em>event</em> baru (misalnya C6), dan firmware mengabaikan keluaran selama pemanasan</td><td>Menyerahkan komponen ke jasa perakitan</td></tr>
+<tr><td>Q13</td><td><em>Holder</em> 2 slot dirangkai seri atau paralel? Modul <em>charger</em> jenis apa (TP4056 berproteksi dengan OUT+/OUT−, TP4056 tanpa proteksi, atau <em>charger</em> 2 sel)? Apakah baterai wajib dipakai saat demo?</td><td>Demo memakai USB; sel, <em>holder</em>, dan <em>charger</em> tidak dihubungkan ke probe. Rute 1 butuh U6, SW1, dan C104 sampai C107; rute 2 butuh <em>charger</em> + BMS 2S dan R4 33 kΩ (4.5)</td><td>Minggu 6 (sebelum baterai dipasang)</td></tr>
+<tr><td>Q14</td><td>Untuk apa TIP122? Beban apa yang ingin disaklar?</td><td>TIP122 tidak dihubungkan; <em>breadboard</em> mini dari paket yang sama tetap dipakai</td><td>Menyerahkan komponen ke jasa perakitan</td></tr>
+<tr><td>Q15</td><td>Apakah batas anggaran Rp 300.000 masih berlaku, dan apakah jasa perakitan Rp 250.000 termasuk anggaran proyek?</td><td>Daftar tim (Rp 659.000) dipakai apa adanya; opsi penghematan di 6.4</td><td>Belanja komponen</td></tr>
+<tr><td>Q16</td><td>Apakah modul LDR dipasang di alat fisik (sebagai cadangan BH1750) atau hanya untuk simulasi?</td><td>Tidak dipasang; BH1750 tetap sensor cahaya. Bila dipasang: VCC 3V3, AO ke GPIO34, dan firmware diubah</td><td>Menyerahkan komponen ke jasa perakitan</td></tr>
+</tbody>
+</table>
+
+<h2 id="a7" data-toc="2">A.7 Hal yang Belum Terverifikasi</h2>
+<table>
+<thead><tr><th style="width:38%">Item</th><th>Cara memeriksa</th></tr></thead>
+<tbody>
+<tr><td>Isi modul GY-302 dan GY-521 (regulator <em>onboard</em>, nilai <em>pull-up</em> I2C, nilai bawaan ADDR/AD0)</td><td>Hubungkan ADDR dan AD0 ke GND secara eksplisit; ukur resistansi SDA dan SCL ke 3V3 dalam kondisi tanpa daya</td></tr>
+<tr><td>Warna kabel <em>load cell</em></td><td>Ukur resistansi antarkabel sebelum disambung ke HX711</td></tr>
+<tr><td>Tegangan eksitasi HX711 pada VCC 3,3 V (datasheet meminta AVDD minimal 100 mV di bawah VSUP)</td><td>Ukur tegangan E+ ke E−; untuk PoC ini masih cukup</td></tr>
+<tr><td>Satuan MOT_THR dan perilaku pin INT MPU6050</td><td>Uji gerak T7 dengan beberapa nilai MOT_THR</td></tr>
+<tr><td>Konsumsi board DevKit saat <em>deep sleep</em>, umur baterai, dan perilaku <em>power bank</em> pada arus kecil</td><td>Uji T14 (USB tester dan multimeter seri)</td></tr>
+<tr><td>Nomor pin fisik AP2112K</td><td>Bergantung paket (SOT-25, SOT-89-5, SO-8); pakai nama pin (VIN, GND, EN, VOUT) dan cek datasheet paket yang dibeli</td></tr>
+<tr><td>Waktu <em>boot</em> setelah bangun dari <em>deep sleep</em></td><td>Ukur dari <em>wake</em> sampai <em>event</em> pertama terkirim</td></tr>
+<tr><td>Firmware di ESP32 fisik</td><td>Uji T0 sampai T16 setelah perakitan</td></tr>
+<tr><td>Simulasi berjalan di Wokwi (termasuk INT MPU6050, skala ADC, faktor 0,42 <em>count</em>/g, akses <em>broker</em> publik)</td><td>Jalankan skenario A sampai D di wokwi.com dan amati baris <code>[NET] MQTT tersambung</code></td></tr>
+<tr><td>Ambang <em>event</em> final</td><td>Data uji minggu 4</td></tr>
+<tr><td>Harga komponen yang belum ada di daftar tim (6.4)</td><td>Cek ke <em>listing</em> sebelum belanja; harga daftar tim diambil apa adanya</td></tr>
+<tr><td>Jumlah pin dan modul board ESP32 dari daftar tim, regulator <em>onboard</em>, dan jalur USB ke VIN (dokumentasi tidak menyebut dioda)</td><td>Hitung pin (30), baca tulisan kaleng modul dan regulator, lihat ukuran <em>flash</em> yang dideteksi saat <em>upload</em>; ukur VIN saat dicatu USB; jangan mencatu VIN dari luar saat USB terpasang</td></tr>
+<tr><td>I/O <em>shield</em>: posisi <em>jumper</em> pin V, rentang input jack DC, regulator 5 V</td><td>Baca tulisan di <em>shield</em>; ukur pin V dan 5 V sebelum modul dipasang (uji T0)</td></tr>
+<tr><td>Modul MPU6050 dari daftar tim (<em>listing</em> menyebut "analog")</td><td>Cek 8 pin: VCC, GND, SCL, SDA, XDA, XCL, AD0, INT; uji T1 (alamat 0x68) dan T7</td></tr>
+<tr><td>Akurasi dan <em>drift</em> <em>load cell</em> 20 kg pada beban di bawah 1 kg; isi kit (pelat dan baut)</td><td>Uji T4 dan T5; periksa isi paket kit</td></tr>
+<tr><td>Keandalan kontak <em>limit switch</em> pada arus 33 µA</td><td>Uji T3; bila gagal, R2 dapat diturunkan (misalnya 10 kΩ, 330 µA saat tertekan)</td></tr>
+<tr><td>Susunan <em>holder</em> 2 slot dan jenis modul <em>charger</em></td><td>Ukur tegangan di jack dengan dua sel terisi: sekitar 7,4 V (6,0 sampai 8,4 V) berarti seri, sekitar 3,7 V (3,0 sampai 4,2 V) berarti paralel. Baca tulisan chip dan terminal modul <em>charger</em> (terminal OUT+ dan OUT− menandakan versi berproteksi)</td></tr>
+<tr><td>Kapasitas nyata sel 18650 tanpa merek (klaim 1.500 mAh)</td><td>Ukur dengan pengosongan terkontrol atau <em>tester</em> kapasitas; sampai diukur, umur baterai dianggap belum diketahui</td></tr>
+<tr><td>Mencatu pin 3V3 board DOIT dari AP2112K (baterai rute 1)</td><td>Tidak ada dokumentasi DOIT; uji di T14 dengan USB terlepas sebelum dipakai untuk demo</td></tr>
+<tr><td>Tegangan VIN untuk PIR dan perilaku PIR saat pemanasan (bila Q12 disetujui)</td><td>Ukur VIN (minimal 4,5 V); amati keluaran PIR selama 2 menit pertama</td></tr>
+</tbody>
+</table>
+
+</body>
+</html>
